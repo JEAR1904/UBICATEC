@@ -1,0 +1,1954 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3972114,
+            24.7874444
+          ],
+          [
+            -107.3972203,
+            24.7877987
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3972114,
+            24.7874444
+          ],
+          [
+            -107.3972499,
+            24.7871251
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3972114,
+            24.7874444
+          ],
+          [
+            -107.39771,
+            24.7875263
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3966234,
+            24.7884371
+          ],
+          [
+            -107.396559,
+            24.7884994
+          ],
+          [
+            -107.3962022,
+            24.7884058
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3960858,
+            24.7878451
+          ],
+          [
+            -107.3960602,
+            24.7880826
+          ],
+          [
+            -107.3962708,
+            24.7881605
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3960858,
+            24.7878451
+          ],
+          [
+            -107.3958537,
+            24.7877944
+          ],
+          [
+            -107.3958494,
+            24.7877204
+          ],
+          [
+            -107.396128,
+            24.7868015
+          ],
+          [
+            -107.3962312,
+            24.7868171
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3960858,
+            24.7878451
+          ],
+          [
+            -107.3962702,
+            24.7873389
+          ],
+          [
+            -107.3964765,
+            24.7872884
+          ],
+          [
+            -107.3965407,
+            24.7869964
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3979083,
+            24.7884297
+          ],
+          [
+            -107.3975,
+            24.7883712
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3979083,
+            24.7884297
+          ],
+          [
+            -107.3982822,
+            24.7883948
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3979083,
+            24.7884297
+          ],
+          [
+            -107.3978655,
+            24.7885543
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3972203,
+            24.7877987
+          ],
+          [
+            -107.3968206,
+            24.7878025
+          ],
+          [
+            -107.3969576,
+            24.7870744
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3972203,
+            24.7877987
+          ],
+          [
+            -107.3977962,
+            24.7879001
+          ],
+          [
+            -107.397792,
+            24.7880053
+          ],
+          [
+            -107.3983077,
+            24.7880794
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3972203,
+            24.7877987
+          ],
+          [
+            -107.3971734,
+            24.7883477
+          ],
+          [
+            -107.3975,
+            24.7883712
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3983205,
+            24.7878769
+          ],
+          [
+            -107.3980282,
+            24.7877951
+          ],
+          [
+            -107.3980367,
+            24.7875848
+          ],
+          [
+            -107.39771,
+            24.7875263
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3983205,
+            24.7878769
+          ],
+          [
+            -107.39838259822781,
+            24.787094225336276
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3983205,
+            24.7878769
+          ],
+          [
+            -107.3983077,
+            24.7880794
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3980753,
+            24.7860383
+          ],
+          [
+            -107.3979722,
+            24.786011
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3980753,
+            24.7860383
+          ],
+          [
+            -107.3981741,
+            24.7859332
+          ],
+          [
+            -107.3984792,
+            24.7859567
+          ],
+          [
+            -107.3985521,
+            24.7857309
+          ],
+          [
+            -107.3979118,
+            24.7857268
+          ],
+          [
+            -107.3978862,
+            24.7859799
+          ],
+          [
+            -107.3975896,
+            24.7859291
+          ],
+          [
+            -107.3975425,
+            24.7860849
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3980753,
+            24.7860383
+          ],
+          [
+            -107.39803200421156,
+            24.786364049202728
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3960092,
+            24.7888224
+          ],
+          [
+            -107.39610039674866,
+            24.78884226043666
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3960092,
+            24.7888224
+          ],
+          [
+            -107.3959793,
+            24.7890755
+          ],
+          [
+            -107.39603065499246,
+            24.78908562012883
+          ],
+          [
+            -107.39610039674866,
+            24.78884226043666
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3960092,
+            24.7888224
+          ],
+          [
+            -107.3960776,
+            24.7884019
+          ],
+          [
+            -107.3962022,
+            24.7884058
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3965496,
+            24.7859288
+          ],
+          [
+            -107.3975425,
+            24.7860849
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3965496,
+            24.7859288
+          ],
+          [
+            -107.3963562,
+            24.785882
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3965496,
+            24.7859288
+          ],
+          [
+            -107.3965196,
+            24.7860417
+          ],
+          [
+            -107.3966444,
+            24.7862598
+          ],
+          [
+            -107.3965062,
+            24.7868289
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3965496,
+            24.7859288
+          ],
+          [
+            -107.3966354,
+            24.7856524
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3975684,
+            24.7863341
+          ],
+          [
+            -107.397447,
+            24.7864009
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3975684,
+            24.7863341
+          ],
+          [
+            -107.3975425,
+            24.7860849
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3975684,
+            24.7863341
+          ],
+          [
+            -107.3977146,
+            24.7863964
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3962312,
+            24.7868171
+          ],
+          [
+            -107.3965062,
+            24.7868289
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3962312,
+            24.7868171
+          ],
+          [
+            -107.3962697,
+            24.7866653
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3962022,
+            24.7884058
+          ],
+          [
+            -107.3962708,
+            24.7881605
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.397447,
+            24.7864009
+          ],
+          [
+            -107.3972499,
+            24.7871251
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.397447,
+            24.7864009
+          ],
+          [
+            -107.3974998,
+            24.7865716
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.398111,
+            24.7893449
+          ],
+          [
+            -107.3981109,
+            24.7892319
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3981109,
+            24.7892319
+          ],
+          [
+            -107.39712958808198,
+            24.789113385207923
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3981109,
+            24.7892319
+          ],
+          [
+            -107.3981452,
+            24.7890996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3981452,
+            24.7890996
+          ],
+          [
+            -107.3981837,
+            24.7888854
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3981452,
+            24.7890996
+          ],
+          [
+            -107.3984159,
+            24.7891308
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3977146,
+            24.7863964
+          ],
+          [
+            -107.3980155,
+            24.7864588
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3977146,
+            24.7863964
+          ],
+          [
+            -107.3977489,
+            24.7862485
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3981837,
+            24.7888854
+          ],
+          [
+            -107.3982394,
+            24.7886635
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3981837,
+            24.7888854
+          ],
+          [
+            -107.3979001,
+            24.7888736
+          ],
+          [
+            -107.397814,
+            24.7887295
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3982394,
+            24.7886635
+          ],
+          [
+            -107.3984715,
+            24.7886636
+          ],
+          [
+            -107.3985102,
+            24.7887298
+          ],
+          [
+            -107.3984159,
+            24.7891308
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3982394,
+            24.7886635
+          ],
+          [
+            -107.3982822,
+            24.7883948
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3982394,
+            24.7886635
+          ],
+          [
+            -107.3978655,
+            24.7885543
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3980155,
+            24.7864588
+          ],
+          [
+            -107.39803200421156,
+            24.786364049202728
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3980155,
+            24.7864588
+          ],
+          [
+            -107.3979929,
+            24.7865529
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.39771,
+            24.7875263
+          ],
+          [
+            -107.3978,
+            24.7872031
+          ],
+          [
+            -107.3972499,
+            24.7871251
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.396989,
+            24.7888772
+          ],
+          [
+            -107.39697722270525,
+            24.78900421675466
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3970189,
+            24.7886047
+          ],
+          [
+            -107.3972682,
+            24.7886748
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3970189,
+            24.7886047
+          ],
+          [
+            -107.3971988,
+            24.78865
+          ],
+          [
+            -107.3972167,
+            24.7887761
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3970189,
+            24.7886047
+          ],
+          [
+            -107.3970832,
+            24.7883282
+          ],
+          [
+            -107.3962708,
+            24.7881605
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3970189,
+            24.7886047
+          ],
+          [
+            -107.3968083,
+            24.7886046
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3978655,
+            24.7885543
+          ],
+          [
+            -107.397814,
+            24.7887295
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3979929,
+            24.7865529
+          ],
+          [
+            -107.39803200421156,
+            24.786364049202728
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3979929,
+            24.7865529
+          ],
+          [
+            -107.3979245,
+            24.786954
+          ],
+          [
+            -107.39838259822781,
+            24.787094225336276
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3979929,
+            24.7865529
+          ],
+          [
+            -107.3980016,
+            24.786623
+          ],
+          [
+            -107.3984701,
+            24.7867127
+          ],
+          [
+            -107.39838259822781,
+            24.787094225336276
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3986308,
+            24.7891114
+          ],
+          [
+            -107.3984159,
+            24.7891308
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3970784,
+            24.7890013
+          ],
+          [
+            -107.3970354,
+            24.7891184
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3970784,
+            24.7890013
+          ],
+          [
+            -107.39697722270525,
+            24.78900421675466
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3970784,
+            24.7890013
+          ],
+          [
+            -107.3971609,
+            24.7889123
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3969839,
+            24.789337
+          ],
+          [
+            -107.3970354,
+            24.7891184
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3972682,
+            24.7886748
+          ],
+          [
+            -107.3972167,
+            24.7887761
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3972682,
+            24.7886748
+          ],
+          [
+            -107.3974401,
+            24.788671
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3970354,
+            24.7891184
+          ],
+          [
+            -107.39712958808198,
+            24.789113385207923
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3975,
+            24.7883712
+          ],
+          [
+            -107.3974401,
+            24.788671
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3971609,
+            24.7889123
+          ],
+          [
+            -107.3972167,
+            24.7887761
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3971609,
+            24.7889123
+          ],
+          [
+            -107.3972167,
+            24.7887761
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3971609,
+            24.7889123
+          ],
+          [
+            -107.39712958808198,
+            24.789113385207923
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3965062,
+            24.7868289
+          ],
+          [
+            -107.3965407,
+            24.7869964
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3982822,
+            24.7883948
+          ],
+          [
+            -107.3983077,
+            24.7880794
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.39697722270525,
+            24.78900421675466
+          ],
+          [
+            -107.3966796,
+            24.7889394
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3974401,
+            24.788671
+          ],
+          [
+            -107.397814,
+            24.7887295
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3972499,
+            24.7871251
+          ],
+          [
+            -107.3969576,
+            24.7870744
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.39610039674866,
+            24.78884226043666
+          ],
+          [
+            -107.39611752030198,
+            24.788845989530635
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.39611752030198,
+            24.788845989530635
+          ],
+          [
+            -107.3966796,
+            24.7889394
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.39611752030198,
+            24.788845989530635
+          ],
+          [
+            -107.3966796,
+            24.7889394
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3965407,
+            24.7869964
+          ],
+          [
+            -107.3969576,
+            24.7870744
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3966796,
+            24.7889394
+          ],
+          [
+            -107.3968083,
+            24.7886046
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3966796,
+            24.7889394
+          ],
+          [
+            -107.3968083,
+            24.7886046
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo al campo de béisbol"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3963562,
+            24.785882
+          ],
+          [
+            -107.3961423,
+            24.7856151
+          ],
+          [
+            -107.3959984,
+            24.7857293
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo frente a las canchas",
+        "fuente": "mapa oficial 2022"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3973355,
+            24.7868106
+          ],
+          [
+            -107.3965478,
+            24.7866576
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo J a Q",
+        "fuente": "mapa oficial 2022"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3968645,
+            24.788283
+          ],
+          [
+            -107.396752,
+            24.7878309
+          ],
+          [
+            -107.3968206,
+            24.7878025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo Q a O",
+        "fuente": "mapa oficial 2022"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.396752,
+            24.7878309
+          ],
+          [
+            -107.3964528,
+            24.7877076
+          ],
+          [
+            -107.3961609,
+            24.7876388
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo sur de Q",
+        "fuente": "mapa oficial 2022"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3968609,
+            24.7875882
+          ],
+          [
+            -107.3964713,
+            24.7875299
+          ],
+          [
+            -107.396217,
+            24.7876521
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo Q a P",
+        "fuente": "mapa oficial 2022"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3964713,
+            24.7875299
+          ],
+          [
+            -107.3964765,
+            24.7872884
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo oriente M y N",
+        "fuente": "mapa oficial 2022"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3959291,
+            24.7883414
+          ],
+          [
+            -107.3958412,
+            24.7881031
+          ],
+          [
+            -107.3958121,
+            24.7880239
+          ],
+          [
+            -107.3957093,
+            24.7879393
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo sur de M",
+        "fuente": "mapa oficial 2022"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3961031,
+            24.7880985
+          ],
+          [
+            -107.3958412,
+            24.7881031
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo entre D y F",
+        "fuente": "mapa oficial 2022"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3978336,
+            24.7880113
+          ],
+          [
+            -107.3974741,
+            24.7880397
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo D a F (cruce)",
+        "fuente": "mapa oficial 2022"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3975692,
+            24.7882053
+          ],
+          [
+            -107.397571,
+            24.7880321
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Camino a la pista (puente sobre el canal)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.398362,
+            24.7873539
+          ],
+          [
+            -107.3984704,
+            24.7873496
+          ],
+          [
+            -107.3986195,
+            24.7874011
+          ],
+          [
+            -107.3987403,
+            24.7874542
+          ],
+          [
+            -107.3988286,
+            24.7874783
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pasillo al Gimnasio-Auditorio",
+        "fuente": "mapa oficial 2022"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -107.3961423,
+            24.7856151
+          ],
+          [
+            -107.3958944,
+            24.7855696
+          ],
+          [
+            -107.3958634,
+            24.7854942
+          ]
+        ]
+      }
+    }
+  ]
+}

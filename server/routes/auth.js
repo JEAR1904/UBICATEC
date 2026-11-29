@@ -40,6 +40,30 @@ function autenticar(req, res, next) {
   next();
 }
 
+// "Mi horario" solo es para alumnos; un visitante no tiene horario.
+function soloAlumnos(req, res, next) {
+  if (!req.alumnoId) return res.status(403).json({ error: 'Inicia sesión como alumno para ver tu horario' });
+  next();
+}
+
+function crearSesion(res, req, alumnoId) {
+  const token = randomBytes(32).toString('hex');
+  sesiones.set(token, { alumnoId, expira: Date.now() + DURACION });
+  res.cookie(COOKIE, token, {
+    httpOnly: true,
+    sameSite: 'strict',
+    secure: req.secure,
+    maxAge: DURACION,
+    path: '/'
+  });
+}
+
+function limpiarSesionesVencidas() {
+  for (const [clave, sesion] of sesiones) {
+    if (sesion.expira <= Date.now()) sesiones.delete(clave);
+  }
+}
+
 router.use((_req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
@@ -74,28 +98,9 @@ router.post('/login', (req, res) => {
     });
   }
 
-  for (const [clave, sesion] of sesiones) {
-    if (sesion.expira <= Date.now()) {
-      sesiones.delete(clave);
-    }
-  }
-
+  limpiarSesionesVencidas();
   sesiones.delete(obtenerToken(req));
-
-  const token = randomBytes(32).toString('hex');
-
-  sesiones.set(token, {
-    alumnoId: usuario.alumno_id,
-    expira: Date.now() + DURACION
-  });
-
-  res.cookie(COOKIE, token, {
-    httpOnly: true,
-    sameSite: 'strict',
-    secure: req.secure,
-    maxAge: DURACION,
-    path: '/'
-  });
+  crearSesion(res, req, usuario.alumno_id);
 
   return res.json({
     mensaje: 'Sesión iniciada',
@@ -103,11 +108,20 @@ router.post('/login', (req, res) => {
   });
 });
 
+// Entrar sin cuenta: ve el mapa, lugares y docentes, pero no "Mi horario".
+router.post('/visitante', (req, res) => {
+  limpiarSesionesVencidas();
+  sesiones.delete(obtenerToken(req));
+  crearSesion(res, req, null);
+  res.json({ mensaje: 'Sesión de visitante iniciada' });
+});
+
 router.get('/perfil', autenticar, (req, res) => {
+  if (!req.alumnoId) return res.json({ visitante: true });
   res.json(repo.perfilAlumno(req.alumnoId));
 });
 
-router.get('/horario', autenticar, (req, res) => {
+router.get('/horario', autenticar, soloAlumnos, (req, res) => {
   res.json(repo.horarioAlumno(req.alumnoId));
 });
 

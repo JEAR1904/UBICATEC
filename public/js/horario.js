@@ -155,11 +155,58 @@ function mostrarTabla(clases) {
       horario.textContent = clase.inicio + ' - ' + clase.fin;
 
       bloque.append(nombre, aula, horario);
+
+      // Tocar la clase abre su aula en el mapa.
+      if (clase.espacio_id) {
+        bloque.setAttribute('role', 'button');
+        bloque.tabIndex = 0;
+        bloque.title = 'Ver ' + clase.aula + ' en el mapa';
+        const abrir = () => abrirEnMapa(clase.espacio_id);
+        bloque.addEventListener('click', abrir);
+        bloque.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrir(); });
+      } else {
+        bloque.classList.add('sin-ubicacion');
+        bloque.title = 'Esta aula todavía no está en el mapa';
+      }
+
       celda.appendChild(bloque);
     }
   }
 
   contenedor.appendChild(tabla);
+}
+
+function abrirEnMapa(espacioId, conRuta = false) {
+  window.dispatchEvent(new CustomEvent('ubicatec:abrir-lugar', { detail: { espacioId, conRuta } }));
+}
+
+// ---------- Mi siguiente clase ----------
+const DIA_POR_NUMERO = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+
+// Devuelve la clase en curso o la próxima de la semana, según la hora del dispositivo.
+export function buscarSiguienteClase(clases, ahora = new Date()) {
+  const hoy = ahora.getDay();
+  const minutoActual = ahora.getHours() * 60 + ahora.getMinutes();
+
+  for (let salto = 0; salto < 7; salto++) {
+    const dia = DIA_POR_NUMERO[(hoy + salto) % 7];
+    const delDia = clases
+      .filter(c => c.dia === dia)
+      .filter(c => salto > 0 || minutos(c.fin) > minutoActual)
+      .sort((a, b) => minutos(a.inicio) - minutos(b.inicio));
+    if (delDia.length) return { ...delDia[0], esHoy: salto === 0 };
+  }
+  return null;
+}
+
+export const obtenerClases = () => consultar('horario');
+
+export async function irASiguienteClase() {
+  const clases = await consultar('horario');
+  const clase = buscarSiguienteClase(clases);
+  if (!clase) return null;
+  if (clase.espacio_id) abrirEnMapa(clase.espacio_id, true);
+  return clase;
 }
 
 export async function cargarHorario() {

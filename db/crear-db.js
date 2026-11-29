@@ -1,6 +1,7 @@
 // Crea db/ubicatec.db desde cero: aplica esquema.sql y carga los datos de /datos.
 // Uso: npm run db:crear   (se puede correr las veces que sea, borra y vuelve a crear)
-import Database from 'better-sqlite3';
+// Usa el SQLite que ya trae Node (node:sqlite): no hay que compilar nada.
+import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, existsSync } from 'node:fs';
 import { randomBytes, scryptSync } from 'node:crypto';
 import path from 'node:path';
@@ -10,10 +11,10 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 const datos = path.resolve(aqui, '../datos');
 const leer = (archivo) => JSON.parse(readFileSync(path.join(datos, archivo), 'utf8'));
 
-const db = new Database(path.join(aqui, 'ubicatec.db'));
+const db = new DatabaseSync(path.join(aqui, 'ubicatec.db'));
 db.exec(readFileSync(path.join(aqui, 'esquema.sql'), 'utf8'));
 
-const cargar = db.transaction(() => {
+const cargar = () => {
   const edificio = db.prepare(
     'INSERT INTO edificio (id, clave, nombre, descripcion, poligono, foto) VALUES (?, ?, ?, ?, ?, ?)',
   );
@@ -36,6 +37,17 @@ const cargar = db.transaction(() => {
   for (const f of leer('rutas.geojson').features) {
     const p = f.properties;
     ruta.run(p.id, p.origen, p.destino, JSON.stringify(f.geometry), p.indicaciones);
+  }
+
+  const andador = db.prepare('INSERT INTO andador (id, nombre, linea) VALUES (?, ?, ?)');
+  if (existsSync(path.join(datos, 'andadores.geojson'))) {
+    leer('andadores.geojson').features.forEach((f, i) => {
+      const lineas = f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [f.geometry.coordinates];
+      lineas.forEach((coords, k) => {
+        andador.run(`andador-${i + 1}-${k + 1}`, f.properties?.nombre ?? null,
+          JSON.stringify({ type: 'LineString', coordinates: coords }));
+      });
+    });
   }
 
   const docente = db.prepare(`INSERT INTO docente
@@ -76,6 +88,18 @@ const cargar = db.transaction(() => {
       (alumno_id, materia_id, dia, hora_inicio, hora_fin, aula)
       VALUES (?, ?, ?, ?, ?, ?)
     `);
+
+    // Cada aula del horario debe existir en espacios.json (llave foránea a espacio.clave).
+    const existeAula = db.prepare('SELECT 1 FROM espacio WHERE clave = ?');
+    const faltantes = new Set(
+      alumnos.flatMap(a => a.horario.map(h => h.aula)).filter(aula => !existeAula.get(aula))
+    );
+    if (faltantes.size) {
+      throw new Error(
+        'Estas aulas del horario no existen en datos/espacios.json: ' +
+        [...faltantes].join(', ') + '. Agrégalas con su clave para poder ubicarlas en el mapa.'
+      );
+    }
 
     for (const a of alumnos) {
       insertarAlumno.run(
@@ -118,13 +142,22 @@ const cargar = db.transaction(() => {
       }
     }
   }
-});
+};
 
-cargar();
+db.exec('BEGIN');
+try {
+  cargar();
+  db.exec('COMMIT');
+} catch (error) {
+  db.exec('ROLLBACK');
+  db.close();
+  console.error(error.message);
+  process.exit(1);
+}
 const cuenta = (t) => db.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n;
 console.log(
   `Base creada: ${cuenta('edificio')} edificios, ${cuenta('espacio')} espacios, ` +
-    `${cuenta('ruta')} rutas, ${cuenta('docente')} docentes.`,
+    `${cuenta('ruta')} rutas, ${cuenta('andador')} andadores, ${cuenta('docente')} docentes.`,
 );
 console.log(
   `Modulo academico: ${cuenta('alumno')} alumnos, ` +

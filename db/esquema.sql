@@ -23,7 +23,8 @@ CREATE TABLE edificio (
   nombre      TEXT NOT NULL,
   descripcion TEXT,
   poligono    TEXT NOT NULL,          -- GeoJSON Polygon
-  foto        TEXT
+  foto        TEXT,
+  puerta      TEXT                    -- [lng, lat] de la entrada, opcional: ahí llegan las rutas
 );
 
 CREATE TABLE espacio (

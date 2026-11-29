@@ -378,7 +378,11 @@
         "clave": "UA",
         "nombre": "Unidad Académica (UA)",
         "descripcion": "2 planta(s). Contorno tomado de OpenStreetMap.",
-        "foto": null
+        "foto": null,
+        "puerta": [
+          -107.3977291,
+          24.7862718
+        ]
       },
       "geometry": {
         "type": "Polygon",

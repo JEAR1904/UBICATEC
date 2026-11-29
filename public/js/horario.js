@@ -161,7 +161,7 @@ function mostrarTabla(clases) {
         bloque.setAttribute('role', 'button');
         bloque.tabIndex = 0;
         bloque.title = 'Ver ' + clase.aula + ' en el mapa';
-        const abrir = () => abrirEnMapa(clase.espacio_id);
+        const abrir = () => abrirEnMapa(clase.espacio_id, buscarClaseAnterior(clases, clase));
         bloque.addEventListener('click', abrir);
         bloque.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrir(); });
       } else {
@@ -176,8 +176,21 @@ function mostrarTabla(clases) {
   contenedor.appendChild(tabla);
 }
 
-function abrirEnMapa(espacioId, conRuta = false) {
-  window.dispatchEvent(new CustomEvent('ubicatec:abrir-lugar', { detail: { espacioId, conRuta } }));
+// La clase anterior (si hay) se ofrece como origen de la ruta; el alumno puede cambiarlo.
+function abrirEnMapa(espacioId, anterior = null) {
+  const origenClase = anterior && {
+    edificioId: anterior.edificio_id,
+    texto: `Mi clase anterior: ${anterior.materia} (${anterior.aula})`,
+  };
+  window.dispatchEvent(new CustomEvent('ubicatec:abrir-lugar', { detail: { espacioId, origenClase } }));
+}
+
+// Última clase del mismo día que termina antes de que empiece esta.
+export function buscarClaseAnterior(clases, clase) {
+  return clases
+    .filter((c) => c.dia === clase.dia && c.id !== clase.id && c.edificio_id)
+    .filter((c) => minutos(c.fin) <= minutos(clase.inicio))
+    .sort((a, b) => minutos(b.fin) - minutos(a.fin))[0] ?? null;
 }
 
 // ---------- Mi siguiente clase ----------
@@ -205,7 +218,7 @@ export async function irASiguienteClase() {
   const clases = await consultar('horario');
   const clase = buscarSiguienteClase(clases);
   if (!clase) return null;
-  if (clase.espacio_id) abrirEnMapa(clase.espacio_id, true);
+  if (clase.espacio_id) abrirEnMapa(clase.espacio_id, buscarClaseAnterior(clases, clase));
   return clase;
 }
 

@@ -132,12 +132,13 @@ function mostrarFicha(visible) {
   $('.panel').scrollTop = 0;
 }
 
-function abrirFicha(espacioId) {
+// origenClase: { edificioId, texto } cuando se abre desde el horario y hubo una clase antes.
+function abrirFicha(espacioId, origenClase = null) {
   const e = [...espaciosPorEdificio.values()].flat().find((x) => x.id === espacioId);
-  if (e) abrirEdificio(e.edificio, e.id);
+  if (e) abrirEdificio(e.edificio, e.id, origenClase);
 }
 
-function abrirEdificio(edificioId, espacioId) {
+function abrirEdificio(edificioId, espacioId, origenClase = null) {
   const ed = edificiosOrigen.find((x) => x.id === edificioId);
   const lugares = espaciosPorEdificio.get(edificioId) ?? [];
   if (!ed || !lugares.length) return;
@@ -153,16 +154,16 @@ function abrirEdificio(edificioId, espacioId) {
     <div id="detalle-lugar"></div>
     <label for="origen">¿Desde dónde vienes?</label>
     <select id="origen">
+      ${origenClase ? `<optgroup label="Vengo de"><option value="${origenClase.edificioId}" selected>${origenClase.texto}</option></optgroup>` : ''}
       <optgroup label="Entradas">${origenes.map((o) => `<option value="${o.id}">${o.nombre}</option>`).join('')}</optgroup>
       <optgroup label="Estoy en un edificio">${edificiosOrigen.map((o) => `<option value="${o.id}">${o.nombre}</option>`).join('')}</optgroup>
     </select>
-    <button id="ver-ruta">Cómo llegar</button>
     <p id="indicaciones"></p>`;
 
   const destinoActual = () => (elegir ? $('#destino').value : lugares[0].id);
   const elegirLugar = (id) => {
     const e = lugares.find((l) => l.id === id);
-    mapa.enfocar(e);
+    mapa.enfocar(e, false); // el encuadre lo hace la ruta
     mapa.limpiarRuta();
     $('#indicaciones').textContent = '';
     $('#detalle-lugar').innerHTML = `
@@ -174,16 +175,21 @@ function abrirEdificio(edificioId, espacioId) {
 
   if (elegir) {
     if (espacioId) $('#destino').value = espacioId;
-    $('#destino').addEventListener('change', () => elegirLugar(destinoActual()));
+    $('#destino').addEventListener('change', () => {
+      elegirLugar(destinoActual());
+      mostrarRuta(destinoActual());
+    });
   }
   $('#volver').addEventListener('click', () => {
     mostrarFicha(false);
     mapa.limpiarRuta();
     history.replaceState(null, '', location.pathname);
   });
-  $('#ver-ruta').addEventListener('click', () => mostrarRuta(destinoActual()));
+  // La ruta se muestra en cuanto se abre la ficha y se recalcula al cambiar el origen.
+  $('#origen').addEventListener('change', () => mostrarRuta(destinoActual()));
   elegirLugar(destinoActual());
   mostrarFicha(true);
+  mostrarRuta(destinoActual());
 }
 
 // ---------- Abrir un lugar desde otra vista (p. ej. "Mi horario") ----------
@@ -193,21 +199,21 @@ function irALugares() {
 }
 
 window.addEventListener('ubicatec:abrir-lugar', async (ev) => {
-  const { espacioId, conRuta } = ev.detail;
+  const { espacioId, origenClase } = ev.detail;
   irALugares();
-  abrirFicha(espacioId);
-  if (conRuta) mostrarRuta(espacioId);
+  abrirFicha(espacioId, origenClase);
 });
 
 async function mostrarRuta(id) {
   const origen = $('#origen').value;
+  const espacio = [...espaciosPorEdificio.values()].flat().find((x) => x.id === id);
   try {
     const ruta = await api.ruta(id, origen);
-    mapa.dibujarRuta(ruta);
+    mapa.dibujarRuta(ruta, espacio);
     $('#indicaciones').textContent = ruta.properties.indicaciones ?? '';
     $('#indicaciones').classList.toggle('aviso', Boolean(ruta.properties.aproximada));
   } catch {
-    mapa.limpiarRuta();
+    mapa.dibujarRuta(null, espacio);
     $('#indicaciones').textContent = 'Todavía no hay ruta registrada desde ese punto.';
   }
 }

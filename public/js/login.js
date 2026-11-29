@@ -45,3 +45,18 @@ formulario.addEventListener('submit', async (evento) => {
     boton.textContent = 'Iniciar sesión';
   }
 });
+
+// ---------- Entrar como visitante (sin cuenta, sin "Mi horario") ----------
+document.querySelector('#btn-visitante').addEventListener('click', async () => {
+  const respuesta = await fetch('/api/auth/visitante', {
+    method: 'POST',
+    credentials: 'same-origin'
+  });
+
+  if (respuesta.ok) {
+    window.location.replace('/');
+  } else {
+    mensajeError.textContent = 'No se pudo entrar como visitante';
+    mensajeError.hidden = false;
+  }
+});

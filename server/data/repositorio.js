@@ -1,5 +1,11 @@
 // Capa de acceso a datos: todas las consultas SQL de la API están aquí.
 import db from '../db.js';
+import { crearEnrutador } from './enrutador.js';
+
+// Grafo de andadores: se arma una vez al arrancar el servidor.
+const calcularRuta = crearEnrutador(
+  db.prepare('SELECT linea FROM andador').all().map((f) => JSON.parse(f.linea).coordinates),
+);
 
 export const normalizar = (texto = '') =>
   texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -38,14 +44,15 @@ export function espacio(id) {
 }
 
 export function origenes() {
-  return db.prepare('SELECT * FROM origen ORDER BY nombre').all();
+  // en el mismo orden que datos/origenes.json
+  return db.prepare('SELECT * FROM origen ORDER BY rowid').all();
 }
 
 export function ruta(espacioId, origenId = 'principal') {
   const fila = db
     .prepare('SELECT * FROM ruta WHERE espacio_id = ? AND origen_id = ?')
     .get(espacioId, origenId);
-  if (!fila) return null;
+  if (!fila) return rutaPorAndadores(espacioId, origenId) || rutaDirecta(espacioId, origenId);
   return {
     type: 'Feature',
     properties: { id: fila.id, origen: fila.origen_id, destino: fila.espacio_id, indicaciones: fila.indicaciones },
@@ -108,9 +115,13 @@ export function horarioAlumno(alumnoId) {
       h.dia,
       h.hora_inicio AS inicio,
       h.hora_fin AS fin,
-      h.aula
+      h.aula,
+      e.id AS espacio_id,
+      e.edificio_id AS edificio_id,
+      e.nombre AS espacio_nombre
     FROM horario_clase h
     JOIN materia m ON m.id = h.materia_id
+    LEFT JOIN espacio e ON e.clave = h.aula
     WHERE h.alumno_id = ?
     ORDER BY
       CASE h.dia
@@ -123,4 +134,77 @@ export function horarioAlumno(alumnoId) {
       END,
       h.hora_inicio
   `).all(alumnoId);
+}
+
+// " (Planta alta)" o nada si el lugar no tiene planta registrada.
+const conPlanta = (e) => (e.planta ? ` (${e.planta})` : '');
+
+// Un origen puede ser una entrada (tabla origen) o un edificio ("edif-a"):
+// para un edificio se usa el centro de su contorno, que el enrutador pega
+// al pasillo más cercano.
+function buscarOrigen(origenId) {
+  const entrada = db.prepare('SELECT * FROM origen WHERE id = ?').get(origenId);
+  if (entrada) return entrada;
+  const edificio = db.prepare('SELECT id, nombre, poligono FROM edificio WHERE id = ?').get(origenId);
+  if (!edificio) return null;
+  const anillo = JSON.parse(edificio.poligono).coordinates[0].slice(0, -1);
+  const lng = anillo.reduce((s, c) => s + c[0], 0) / anillo.length;
+  const lat = anillo.reduce((s, c) => s + c[1], 0) / anillo.length;
+  return { id: edificio.id, nombre: edificio.nombre, lng, lat, edificio: true };
+}
+
+// Ruta calculada siguiendo los andadores (camino más corto).
+function rutaPorAndadores(espacioId, origenId) {
+  const destino = db.prepare('SELECT * FROM espacio WHERE id = ?').get(espacioId);
+  const origen = buscarOrigen(origenId);
+  if (!destino || !origen) return null;
+  if (origen.edificio && origen.id === destino.edificio_id) {
+    return {
+      type: 'Feature',
+      properties: {
+        id: `mismo-${origen.id}-${destino.id}`,
+        origen: origen.id,
+        destino: destino.id,
+        metros: 0,
+        indicaciones: `Ya estás en ${origen.nombre}: ${destino.nombre} está en este mismo edificio` +
+          `${conPlanta(destino)}.`,
+      },
+      geometry: { type: 'Point', coordinates: [destino.lng, destino.lat] },
+    };
+  }
+  const r = calcularRuta([origen.lng, origen.lat], [destino.lng, destino.lat]);
+  if (!r) return null;
+  const minutos = Math.max(1, Math.round(r.metros / 1.3 / 60)); // caminando a ~1.3 m/s
+  return {
+    type: 'Feature',
+    properties: {
+      id: `andadores-${origen.id}-${destino.id}`,
+      origen: origen.id,
+      destino: destino.id,
+      metros: Math.round(r.metros),
+      indicaciones: `Desde ${origen.nombre} sigue la línea por los andadores hasta ${destino.nombre}` +
+        `${conPlanta(destino)}. Unos ${Math.round(r.metros)} m, ${minutos} min caminando.`,
+    },
+    geometry: { type: 'LineString', coordinates: r.coordenadas },
+  };
+}
+
+// Si no hay andadores dibujados, se traza una línea directa (aproximada)
+// para que cualquier aula tenga al menos una indicación visual.
+function rutaDirecta(espacioId, origenId) {
+  const destino = db.prepare('SELECT * FROM espacio WHERE id = ?').get(espacioId);
+  const origen = buscarOrigen(origenId);
+  if (!destino || !origen) return null;
+  return {
+    type: 'Feature',
+    properties: {
+      id: `directa-${origen.id}-${destino.id}`,
+      origen: origen.id,
+      destino: destino.id,
+      aproximada: true,
+      indicaciones: `Desde ${origen.nombre}, dirígete a ${destino.nombre}${conPlanta(destino)}. ` +
+        'Línea directa aproximada: todavía no hay un camino dibujado para esta ruta.',
+    },
+    geometry: { type: 'LineString', coordinates: [[origen.lng, origen.lat], [destino.lng, destino.lat]] },
+  };
 }

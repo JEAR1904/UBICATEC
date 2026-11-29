@@ -1,6 +1,6 @@
 import { api } from './api.js';
 import * as mapa from './mapa.js';
-import { cargarHorario } from './horario.js';
+import { cargarHorario, irASiguienteClase, obtenerClases, buscarSiguienteClase } from './horario.js';
 
 const $ = (sel) => document.querySelector(sel);
 const NOMBRE_CATEGORIA = {
@@ -9,10 +9,12 @@ const NOMBRE_CATEGORIA = {
   departamento: 'Departamento',
   oficina: 'Oficina',
   servicio: 'Servicio',
+  deporte: 'Área deportiva',
 };
 
 let categoriaActual = '';
 let origenes = [];
+let edificiosOrigen = [];
 
 // ---------- Inicio ----------
 async function iniciar() {
@@ -23,13 +25,76 @@ async function iniciar() {
     api.origenes(),
   ]);
   origenes = listaOrigenes;
+  edificiosOrigen = edificios.features
+    .map((f) => f.properties)
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { numeric: true }));
   mapa.dibujarEdificios(edificios);
   mapa.dibujarEspacios(espacios, abrirFicha);
-  mostrarLugares(espacios);
+  agruparEspacios(espacios);
+  mostrarEdificiosLista();
   conectarEventos();
+
+  const alumno = await cargarPerfil();
+  if (alumno && !alumno.visitante) await prepararClases(espacios);
+}
+
+// Resalta solo los edificios donde el alumno tiene clase y marca su clase actual o siguiente.
+async function prepararClases(espacios) {
+  try {
+    const clases = await obtenerClases();
+    mapa.mostrarEdificios(clases.map((c) => c.edificio_id).filter(Boolean));
+    const siguiente = buscarSiguienteClase(clases);
+    const espacio = siguiente && espacios.find((e) => e.id === siguiente.espacio_id);
+    if (espacio) {
+      const cuando = siguiente.esHoy ? 'hoy' : `el ${siguiente.dia}`;
+      mapa.marcarClase(espacio, `${siguiente.materia} · ${siguiente.aula} · ${cuando} ${siguiente.inicio}`);
+    }
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 // ---------- Lugares (RF-03, RF-04) ----------
+// Sin búsqueda ni filtro se listan los edificios; al buscar o filtrar,
+// los lugares (aulas, laboratorios, oficinas…) que coinciden.
+let espaciosPorEdificio = new Map();
+
+// Un edificio sin aulas registradas tiene un solo lugar con clave "ED-…".
+const sinAulas = (lista) => lista.length === 1 && lista[0].clave.startsWith('ED-');
+
+function agruparEspacios(espacios) {
+  espaciosPorEdificio = new Map();
+  for (const e of espacios) {
+    if (!espaciosPorEdificio.has(e.edificio)) espaciosPorEdificio.set(e.edificio, []);
+    espaciosPorEdificio.get(e.edificio).push(e);
+  }
+  for (const lista of espaciosPorEdificio.values()) {
+    lista.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { numeric: true }));
+  }
+}
+
+function detalleEdificio(lugares) {
+  if (sinAulas(lugares)) {
+    return lugares[0].categoria === 'aula' ? 'Aulas por registrar' : NOMBRE_CATEGORIA[lugares[0].categoria];
+  }
+  if (lugares.length === 1) return NOMBRE_CATEGORIA[lugares[0].categoria];
+  return `${lugares.length} lugares`;
+}
+
+function mostrarEdificiosLista() {
+  const ul = $('#resultados');
+  ul.innerHTML = '';
+  for (const ed of edificiosOrigen) {
+    const lugares = espaciosPorEdificio.get(ed.id) ?? [];
+    if (!lugares.length) continue;
+    const detalle = detalleEdificio(lugares);
+    const li = document.createElement('li');
+    li.innerHTML = `<strong>${ed.nombre}</strong><small>${ed.clave} · ${detalle}</small>`;
+    li.addEventListener('click', () => abrirEdificio(ed.id));
+    ul.appendChild(li);
+  }
+}
+
 function mostrarLugares(lista) {
   const ul = $('#resultados');
   ul.innerHTML = '';
@@ -39,7 +104,8 @@ function mostrarLugares(lista) {
   }
   for (const e of lista) {
     const li = document.createElement('li');
-    li.innerHTML = `<strong>${e.nombre}</strong><small>${e.clave} · ${NOMBRE_CATEGORIA[e.categoria]} · ${e.planta ?? ''}</small>`;
+    const detalle = [e.clave, NOMBRE_CATEGORIA[e.categoria], e.planta].filter(Boolean).join(' · ');
+    li.innerHTML = `<strong>${e.nombre}</strong><small>${detalle}</small>`;
     li.addEventListener('click', () => abrirFicha(e.id));
     ul.appendChild(li);
   }
@@ -47,30 +113,91 @@ function mostrarLugares(lista) {
 
 async function actualizarLugares() {
   const texto = $('#buscar-lugar').value;
+  if (!texto && !categoriaActual) {
+    mostrarEdificiosLista();
+    return;
+  }
   let lista = texto ? (await api.buscar(texto)).espacios : await api.espacios();
   if (categoriaActual) lista = lista.filter((e) => e.categoria === categoriaActual);
   mostrarLugares(lista);
 }
 
-// ---------- Ficha del lugar (RF-05, RF-06) ----------
-async function abrirFicha(id) {
-  const e = await api.espacio(id);
-  mapa.enfocar(e);
-  mapa.limpiarRuta();
+// ---------- Ficha del edificio (RF-05, RF-06) ----------
+// La ficha reemplaza a la lista (botón "Volver") para que no quede hasta abajo.
+function mostrarFicha(visible) {
+  const vista = document.querySelector('.pestana.activa')?.dataset.vista ?? 'lugares';
+  $('#ficha').hidden = !visible;
+  $('#vista-lugares').hidden = visible || vista !== 'lugares';
+  $('#vista-docentes').hidden = visible || vista !== 'docentes';
+  $('.panel').scrollTop = 0;
+}
+
+function abrirFicha(espacioId) {
+  const e = [...espaciosPorEdificio.values()].flat().find((x) => x.id === espacioId);
+  if (e) abrirEdificio(e.edificio, e.id);
+}
+
+function abrirEdificio(edificioId, espacioId) {
+  const ed = edificiosOrigen.find((x) => x.id === edificioId);
+  const lugares = espaciosPorEdificio.get(edificioId) ?? [];
+  if (!ed || !lugares.length) return;
+  const elegir = lugares.length > 1; // con un solo lugar no hace falta la lista
   const ficha = $('#ficha');
-  ficha.hidden = false;
   ficha.innerHTML = `
-    <h2>${e.nombre}</h2>
-    <small>${e.clave} · ${NOMBRE_CATEGORIA[e.categoria]} · ${e.edificio_nombre} · ${e.planta ?? ''}</small>
-    ${e.foto ? `<img src="/${e.foto}" alt="Foto de ${e.nombre}" loading="lazy" />` : ''}
-    <p>${e.descripcion ?? ''}</p>
+    <button id="volver" class="volver">← Volver</button>
+    <h2>${ed.nombre}</h2>
+    <small>${ed.clave} · ${detalleEdificio(lugares)}</small>
+    ${elegir ? `
+      <label for="destino">¿A qué lugar vas?</label>
+      <select id="destino">${lugares.map((l) => `<option value="${l.id}">${l.nombre}${l.planta ? ` · ${l.planta}` : ''}</option>`).join('')}</select>` : ''}
+    <div id="detalle-lugar"></div>
     <label for="origen">¿Desde dónde vienes?</label>
-    <select id="origen">${origenes.map((o) => `<option value="${o.id}">${o.nombre}</option>`).join('')}</select>
+    <select id="origen">
+      <optgroup label="Entradas">${origenes.map((o) => `<option value="${o.id}">${o.nombre}</option>`).join('')}</optgroup>
+      <optgroup label="Estoy en un edificio">${edificiosOrigen.map((o) => `<option value="${o.id}">${o.nombre}</option>`).join('')}</optgroup>
+    </select>
     <button id="ver-ruta">Cómo llegar</button>
     <p id="indicaciones"></p>`;
-  $('#ver-ruta').addEventListener('click', () => mostrarRuta(e.id));
-  history.replaceState(null, '', `#lugar/${e.id}`); // RF-11: enlace directo
+
+  const destinoActual = () => (elegir ? $('#destino').value : lugares[0].id);
+  const elegirLugar = (id) => {
+    const e = lugares.find((l) => l.id === id);
+    mapa.enfocar(e);
+    mapa.limpiarRuta();
+    $('#indicaciones').textContent = '';
+    $('#detalle-lugar').innerHTML = `
+      ${sinAulas(lugares) ? '' : `<small>${[e.clave, NOMBRE_CATEGORIA[e.categoria], e.planta].filter(Boolean).join(' · ')}</small>`}
+      ${e.foto ? `<img src="/${e.foto}" alt="Foto de ${e.nombre}" loading="lazy" />` : ''}
+      <p>${e.descripcion ?? ''}</p>`;
+    history.replaceState(null, '', `#lugar/${e.id}`); // RF-11: enlace directo
+  };
+
+  if (elegir) {
+    if (espacioId) $('#destino').value = espacioId;
+    $('#destino').addEventListener('change', () => elegirLugar(destinoActual()));
+  }
+  $('#volver').addEventListener('click', () => {
+    mostrarFicha(false);
+    mapa.limpiarRuta();
+    history.replaceState(null, '', location.pathname);
+  });
+  $('#ver-ruta').addEventListener('click', () => mostrarRuta(destinoActual()));
+  elegirLugar(destinoActual());
+  mostrarFicha(true);
 }
+
+// ---------- Abrir un lugar desde otra vista (p. ej. "Mi horario") ----------
+function irALugares() {
+  const pestana = document.querySelector('.pestana[data-vista="lugares"]');
+  if (!pestana.classList.contains('activa') || $('.contenido').hidden) pestana.click();
+}
+
+window.addEventListener('ubicatec:abrir-lugar', async (ev) => {
+  const { espacioId, conRuta } = ev.detail;
+  irALugares();
+  abrirFicha(espacioId);
+  if (conRuta) mostrarRuta(espacioId);
+});
 
 async function mostrarRuta(id) {
   const origen = $('#origen').value;
@@ -78,6 +205,7 @@ async function mostrarRuta(id) {
     const ruta = await api.ruta(id, origen);
     mapa.dibujarRuta(ruta);
     $('#indicaciones').textContent = ruta.properties.indicaciones ?? '';
+    $('#indicaciones').classList.toggle('aviso', Boolean(ruta.properties.aproximada));
   } catch {
     mapa.limpiarRuta();
     $('#indicaciones').textContent = 'Todavía no hay ruta registrada desde ese punto.';
@@ -102,6 +230,24 @@ async function actualizarDocentes() {
 // ---------- Eventos ----------
 function conectarEventos() {
   $('#buscar-lugar').addEventListener('input', actualizarLugares);
+
+  $('#btn-siguiente-clase').addEventListener('click', async () => {
+    const boton = $('#btn-siguiente-clase');
+    boton.disabled = true;
+    try {
+      const clase = await irASiguienteClase();
+      if (!clase) {
+        boton.textContent = 'No tienes clases registradas';
+      } else if (!clase.espacio_id) {
+        boton.textContent = `${clase.materia}: ${clase.aula} aún no está en el mapa`;
+      } else {
+        const cuando = clase.esHoy ? 'hoy' : `el ${clase.dia}`;
+        boton.textContent = `Siguiente: ${clase.materia} · ${clase.aula} · ${cuando} ${clase.inicio}`;
+      }
+    } finally {
+      boton.disabled = false;
+    }
+  });
   $('#buscar-docente').addEventListener('input', actualizarDocentes);
 
   $('#filtros').addEventListener('click', (ev) => {
@@ -176,7 +322,7 @@ async function cargarPerfil() {
 
     if (respuesta.status === 401) {
       window.location.replace('/login.html');
-      return;
+      return null;
     }
 
     if (!respuesta.ok) {
@@ -185,6 +331,15 @@ async function cargarPerfil() {
 
     const alumno = await respuesta.json();
 
+    // Visitante: sin "Mi horario" ni "Mi siguiente clase".
+    if (alumno.visitante) {
+      document.querySelector('#pestana-horario').hidden = true;
+      document.querySelector('#btn-logout').textContent = 'Iniciar sesión';
+      return alumno;
+    }
+
+    document.querySelector('#btn-siguiente-clase').hidden = false;
+
     document.querySelector('#nombre-alumno').textContent =
       alumno.nombre;
 
@@ -192,10 +347,10 @@ async function cargarPerfil() {
       alumno.numero_control;
 
     document.querySelector('#perfil-usuario').hidden = false;
+    return alumno;
 
   } catch (error) {
     console.error(error);
+    return null;
   }
 }
-
-cargarPerfil();

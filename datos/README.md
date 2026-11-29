@@ -10,6 +10,7 @@ Aquí viven **todos** los datos del mapa, separados del código (RNF-08). El fro
 | `espacios.json` | Aulas, laboratorios, oficinas, departamentos, servicios | Lista de objetos (ver abajo) |
 | `origenes.json` | Puntos de partida de las rutas (accesos) | Lista `{ id, nombre, lat, lng }` |
 | `rutas.geojson` | Camino peatonal de un origen a un espacio | GeoJSON `LineString` con `properties.origen`, `destino`, `indicaciones` |
+| `andadores.geojson` | Calles internas y pasillos por donde se camina; con ellos se calculan las rutas | GeoJSON `LineString` |
 | `docentes.json` | Docentes **con autorización firmada** y su horario | Lista de objetos (ver abajo) |
 | `fotos/` | Fotos de referencia | JPG de 1280 px, máximo 300 KB |
 
@@ -55,3 +56,19 @@ Aquí viven **todos** los datos del mapa, separados del código (RNF-08). El fro
 ```
 
 **Regla de privacidad (RNF-03):** nunca agregar correo, teléfono ni ubicación en tiempo real. El sistema solo muestra docentes con `"autorizado": true`.
+
+## Andadores (para que las rutas sigan los caminos)
+
+`andadores.geojson` es la red de caminos del campus. El servidor busca el camino más corto sobre esas líneas desde el acceso hasta el lugar. Si no hay andadores, se dibuja una línea directa.
+
+El archivo actual tiene los pasillos que dibujó el equipo desde las 3 entradas hasta la UA (pasando por el pasillo central de los edificios). Faltan conexiones entre las líneas en la parte norte y pasillos hacia los edificios del oriente (N, O, P, T, Eléctrica). Para agregarlos:
+
+1. Abre <https://geojson.io>, pega el contenido de `andadores.geojson` en el panel de la derecha.
+2. Con la herramienta de línea dibuja cada pasillo encima de por donde de verdad se camina.
+3. Para que dos pasillos queden conectados, empieza o termina la línea **encima** del otro pasillo (a menos de 6 m basta).
+4. Borra cualquier línea que pase por donde no se puede caminar (canal, bardas).
+5. Copia el JSON de vuelta a `andadores.geojson` y corre `npm run db:crear`.
+
+### Pasillos enderezados
+
+`andadores.geojson` es la versión **enderezada** (cada pasillo es recto entre cruce y cruce). El dibujo original a mano está en `originales/andadores-a-mano.geojson` por si hay que volver a sacarla.

@@ -12,6 +12,7 @@ DROP VIEW  IF EXISTS docente_publico;
 DROP TABLE IF EXISTS horario_atencion;
 DROP TABLE IF EXISTS docente;
 DROP TABLE IF EXISTS ruta;
+DROP TABLE IF EXISTS andador;
 DROP TABLE IF EXISTS origen;
 DROP TABLE IF EXISTS espacio;
 DROP TABLE IF EXISTS edificio;
@@ -29,7 +30,7 @@ CREATE TABLE espacio (
   id          TEXT PRIMARY KEY,
   clave       TEXT NOT NULL UNIQUE,
   nombre      TEXT NOT NULL,
-  categoria   TEXT NOT NULL CHECK (categoria IN ('aula','laboratorio','departamento','oficina','servicio')),
+  categoria   TEXT NOT NULL CHECK (categoria IN ('aula','laboratorio','departamento','oficina','servicio','deporte')),
   edificio_id TEXT NOT NULL REFERENCES edificio(id),
   planta      TEXT,
   lat         REAL NOT NULL,
@@ -53,6 +54,13 @@ CREATE TABLE ruta (
   linea        TEXT NOT NULL,          -- GeoJSON LineString
   indicaciones TEXT,
   UNIQUE (origen_id, espacio_id)
+);
+
+-- Andadores y calles internas por donde se puede caminar; con ellos se calculan las rutas.
+CREATE TABLE andador (
+  id     TEXT PRIMARY KEY,
+  nombre TEXT,
+  linea  TEXT NOT NULL          -- GeoJSON LineString
 );
 
 CREATE TABLE docente (
@@ -112,7 +120,7 @@ CREATE TABLE horario_clase (
   dia TEXT NOT NULL CHECK (dia IN ('lunes','martes','miercoles','jueves','viernes','sabado')),
   hora_inicio TEXT NOT NULL,
   hora_fin TEXT NOT NULL,
-  aula TEXT NOT NULL,
+  aula TEXT NOT NULL REFERENCES espacio(clave),  -- cada aula del horario debe existir en el mapa
   CHECK (hora_fin > hora_inicio),
   UNIQUE (alumno_id, materia_id, dia, hora_inicio)
 );

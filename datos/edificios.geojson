@@ -3,18 +3,1460 @@
   "features": [
     {
       "type": "Feature",
-      "properties": { "id": "edif-a", "clave": "A", "nombre": "Edificio A (ejemplo)", "descripcion": "Dirección y servicios escolares. Coordenadas aproximadas.", "foto": null },
-      "geometry": { "type": "Polygon", "coordinates": [[[-107.3990, 24.7900], [-107.3984, 24.7900], [-107.3984, 24.7896], [-107.3990, 24.7896], [-107.3990, 24.7900]]] }
+      "properties": {
+        "id": "edif-a",
+        "clave": "A",
+        "nombre": "Edificio A",
+        "descripcion": "1 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.398261,
+              24.7889061
+            ],
+            [
+              -107.3978279,
+              24.7888729
+            ],
+            [
+              -107.3978049,
+              24.7891219
+            ],
+            [
+              -107.3982381,
+              24.7891551
+            ],
+            [
+              -107.398261,
+              24.7889061
+            ]
+          ]
+        ]
+      }
     },
     {
       "type": "Feature",
-      "properties": { "id": "edif-cc", "clave": "CC", "nombre": "Centro de Cómputo (ejemplo)", "descripcion": "Laboratorios de cómputo. Coordenadas aproximadas.", "foto": null },
-      "geometry": { "type": "Polygon", "coordinates": [[[-107.3981, 24.7899], [-107.3976, 24.7899], [-107.3976, 24.7895], [-107.3981, 24.7895], [-107.3981, 24.7899]]] }
+      "properties": {
+        "id": "edif-b",
+        "clave": "B",
+        "nombre": "Edificio B",
+        "descripcion": "2 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3983259,
+              24.7888026
+            ],
+            [
+              -107.3979563,
+              24.7887596
+            ],
+            [
+              -107.3979734,
+              24.7886272
+            ],
+            [
+              -107.398343,
+              24.7886702
+            ],
+            [
+              -107.3983259,
+              24.7888026
+            ]
+          ]
+        ]
+      }
     },
     {
       "type": "Feature",
-      "properties": { "id": "edif-f", "clave": "F", "nombre": "Edificio F (ejemplo)", "descripcion": "Aulas. Coordenadas aproximadas.", "foto": null },
-      "geometry": { "type": "Polygon", "coordinates": [[[-107.3989, 24.7893], [-107.3983, 24.7893], [-107.3983, 24.7889], [-107.3989, 24.7889], [-107.3989, 24.7893]]] }
+      "properties": {
+        "id": "edif-c",
+        "clave": "C",
+        "nombre": "Edificio C",
+        "descripcion": "2 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3985707,
+              24.7884584
+            ],
+            [
+              -107.3981782,
+              24.7884081
+            ],
+            [
+              -107.3981599,
+              24.7885263
+            ],
+            [
+              -107.3985524,
+              24.7885766
+            ],
+            [
+              -107.3985707,
+              24.7884584
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-d",
+        "clave": "D",
+        "nombre": "Edificio D",
+        "descripcion": "2 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3983757,
+              24.7881259
+            ],
+            [
+              -107.3978269,
+              24.7881086
+            ],
+            [
+              -107.3978179,
+              24.7883496
+            ],
+            [
+              -107.3983667,
+              24.7883669
+            ],
+            [
+              -107.3983757,
+              24.7881259
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-j",
+        "clave": "J",
+        "nombre": "Edificio J",
+        "descripcion": "2 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3974765,
+              24.7883954
+            ],
+            [
+              -107.3969682,
+              24.7883505
+            ],
+            [
+              -107.396991,
+              24.7881367
+            ],
+            [
+              -107.3974993,
+              24.7881817
+            ],
+            [
+              -107.3974765,
+              24.7883954
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-o",
+        "clave": "O",
+        "nombre": "Edificio O",
+        "descripcion": "1 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3959965,
+              24.787625
+            ],
+            [
+              -107.3964627,
+              24.7877024
+            ],
+            [
+              -107.396427,
+              24.7878801
+            ],
+            [
+              -107.3959608,
+              24.7878028
+            ],
+            [
+              -107.3959965,
+              24.787625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-p",
+        "clave": "P",
+        "nombre": "Edificio P",
+        "descripcion": "1 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3964487,
+              24.7874253
+            ],
+            [
+              -107.3959297,
+              24.787392
+            ],
+            [
+              -107.3959167,
+              24.7875607
+            ],
+            [
+              -107.3964358,
+              24.7875939
+            ],
+            [
+              -107.3964487,
+              24.7874253
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-t",
+        "clave": "T",
+        "nombre": "Edificio T",
+        "descripcion": "1 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3959594,
+              24.7872379
+            ],
+            [
+              -107.3955753,
+              24.7872457
+            ],
+            [
+              -107.3955806,
+              24.7874529
+            ],
+            [
+              -107.3959648,
+              24.7874451
+            ],
+            [
+              -107.3959594,
+              24.7872379
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-n",
+        "clave": "N",
+        "nombre": "Edificio N",
+        "descripcion": "1 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3957281,
+              24.7878321
+            ],
+            [
+              -107.3962012,
+              24.7878924
+            ],
+            [
+              -107.3961748,
+              24.7880639
+            ],
+            [
+              -107.3957016,
+              24.7880035
+            ],
+            [
+              -107.3957281,
+              24.7878321
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-up",
+        "clave": "UP",
+        "nombre": "Unidad de Posgrado (UP)",
+        "descripcion": "3 planta(s). Contorno aproximado: falta dibujarlo en geojson.io.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3985395,
+              24.7857583
+            ],
+            [
+              -107.3983195,
+              24.7857583
+            ],
+            [
+              -107.3983195,
+              24.7855983
+            ],
+            [
+              -107.3985395,
+              24.7855983
+            ],
+            [
+              -107.3985395,
+              24.7857583
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-ua",
+        "clave": "UA",
+        "nombre": "Unidad Académica (UA)",
+        "descripcion": "2 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.397622,
+              24.7859444
+            ],
+            [
+              -107.3981035,
+              24.786025
+            ],
+            [
+              -107.3980432,
+              24.7863229
+            ],
+            [
+              -107.3975616,
+              24.7862423
+            ],
+            [
+              -107.397622,
+              24.7859444
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-q",
+        "clave": "Q",
+        "nombre": "Edificio Q",
+        "descripcion": "1 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3967032,
+              24.787543
+            ],
+            [
+              -107.3970571,
+              24.7875953
+            ],
+            [
+              -107.3970256,
+              24.7877714
+            ],
+            [
+              -107.3966717,
+              24.7877191
+            ],
+            [
+              -107.3967032,
+              24.787543
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-cc",
+        "clave": "CC",
+        "nombre": "Centro de Cómputo (CC)",
+        "descripcion": "2 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3988418,
+              24.7890364
+            ],
+            [
+              -107.398541,
+              24.7890596
+            ],
+            [
+              -107.3985236,
+              24.7888649
+            ],
+            [
+              -107.3988244,
+              24.7888417
+            ],
+            [
+              -107.3988418,
+              24.7890364
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-lab-electrica",
+        "clave": "LE",
+        "nombre": "Laboratorio de Eléctrica",
+        "descripcion": "1 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.396125,
+              24.7872286
+            ],
+            [
+              -107.3961474,
+              24.7868564
+            ],
+            [
+              -107.3965018,
+              24.7868742
+            ],
+            [
+              -107.3964794,
+              24.7872464
+            ],
+            [
+              -107.396125,
+              24.7872286
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-w",
+        "clave": "W",
+        "nombre": "Edificio W",
+        "descripcion": "1 planta(s). Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3971792,
+              24.7868598
+            ],
+            [
+              -107.3968344,
+              24.7867995
+            ],
+            [
+              -107.3967688,
+              24.7871092
+            ],
+            [
+              -107.3971136,
+              24.7871694
+            ],
+            [
+              -107.3971792,
+              24.7868598
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-lab-industrial",
+        "clave": "LI",
+        "nombre": "Laboratorio de Industrial (Edificio 5)",
+        "descripcion": "Laboratorio de Ingeniería Industrial, también conocido como Edificio 5. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3984712,
+              24.786766
+            ],
+            [
+              -107.398067,
+              24.7867019
+            ],
+            [
+              -107.3980144,
+              24.7869751
+            ],
+            [
+              -107.3984186,
+              24.7870393
+            ],
+            [
+              -107.3984712,
+              24.786766
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-e",
+        "clave": "E",
+        "nombre": "Edificio E",
+        "descripcion": "Aulas por registrar. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3985022,
+              24.7879584
+            ],
+            [
+              -107.3980651,
+              24.7878908
+            ],
+            [
+              -107.398043,
+              24.7880088
+            ],
+            [
+              -107.39848,
+              24.7880764
+            ],
+            [
+              -107.3985022,
+              24.7879584
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-f",
+        "clave": "F",
+        "nombre": "Edificio F",
+        "descripcion": "Aulas por registrar. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3979404,
+              24.7876403
+            ],
+            [
+              -107.3975797,
+              24.7875778
+            ],
+            [
+              -107.3975317,
+              24.7878066
+            ],
+            [
+              -107.3978923,
+              24.787869
+            ],
+            [
+              -107.3979404,
+              24.7876403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-g",
+        "clave": "G",
+        "nombre": "Edificio G",
+        "descripcion": "Aulas por registrar. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3977233,
+              24.7874317
+            ],
+            [
+              -107.3973837,
+              24.787381
+            ],
+            [
+              -107.3974137,
+              24.7871591
+            ],
+            [
+              -107.397779,
+              24.7872059
+            ],
+            [
+              -107.3977233,
+              24.7874317
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-h",
+        "clave": "H",
+        "nombre": "Edificio H",
+        "descripcion": "Aulas por registrar. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3974262,
+              24.7885767
+            ],
+            [
+              -107.3969834,
+              24.7885044
+            ],
+            [
+              -107.3970068,
+              24.7883862
+            ],
+            [
+              -107.3974496,
+              24.7884584
+            ],
+            [
+              -107.3974262,
+              24.7885767
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-k",
+        "clave": "K",
+        "nombre": "Edificio K",
+        "descripcion": "Aulas por registrar. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3969035,
+              24.7878564
+            ],
+            [
+              -107.3973451,
+              24.787929
+            ],
+            [
+              -107.39732,
+              24.7880553
+            ],
+            [
+              -107.3968784,
+              24.7879827
+            ],
+            [
+              -107.3969035,
+              24.7878564
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-m",
+        "clave": "M",
+        "nombre": "Oficinas de profesores (Edificio M)",
+        "descripcion": "Oficinas y cubículos de profesores. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3959736,
+              24.7881514
+            ],
+            [
+              -107.3964108,
+              24.7882188
+            ],
+            [
+              -107.3963886,
+              24.788338
+            ],
+            [
+              -107.3959514,
+              24.7882706
+            ],
+            [
+              -107.3959736,
+              24.7881514
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-nn",
+        "clave": "Ñ",
+        "nombre": "Oficinas de Posgrado (Edificio Ñ)",
+        "descripcion": "Oficinas de la coordinación de posgrado. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3965751,
+              24.7882418
+            ],
+            [
+              -107.3967818,
+              24.7882843
+            ],
+            [
+              -107.3967533,
+              24.7883986
+            ],
+            [
+              -107.3965466,
+              24.7883561
+            ],
+            [
+              -107.3965751,
+              24.7882418
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-r",
+        "clave": "R",
+        "nombre": "Edificio R",
+        "descripcion": "Aulas por registrar. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3967688,
+              24.7873195
+            ],
+            [
+              -107.3971618,
+              24.7873868
+            ],
+            [
+              -107.3971377,
+              24.7875028
+            ],
+            [
+              -107.3967447,
+              24.7874355
+            ],
+            [
+              -107.3967688,
+              24.7873195
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-s",
+        "clave": "S",
+        "nombre": "Edificio S",
+        "descripcion": "Aulas por registrar. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3954997,
+              24.7874789
+            ],
+            [
+              -107.3958496,
+              24.7875307
+            ],
+            [
+              -107.3958298,
+              24.7876412
+            ],
+            [
+              -107.3954799,
+              24.7875895
+            ],
+            [
+              -107.3954997,
+              24.7874789
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-x",
+        "clave": "X",
+        "nombre": "Edificio X",
+        "descripcion": "Aulas por registrar. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3961848,
+              24.7864064
+            ],
+            [
+              -107.396564,
+              24.7864702
+            ],
+            [
+              -107.3965233,
+              24.7866697
+            ],
+            [
+              -107.3961441,
+              24.7866059
+            ],
+            [
+              -107.3961848,
+              24.7864064
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-y",
+        "clave": "Y",
+        "nombre": "Gimnasio GYM (Edificio Y)",
+        "descripcion": "Gimnasio (GYM) del plantel. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3980726,
+              24.7873598
+            ],
+            [
+              -107.3979138,
+              24.7873501
+            ],
+            [
+              -107.3979063,
+              24.7874524
+            ],
+            [
+              -107.3980651,
+              24.7874621
+            ],
+            [
+              -107.3980726,
+              24.7873598
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-u",
+        "clave": "U",
+        "nombre": "Albergue (Edificio U)",
+        "descripcion": "Albergue del plantel. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.398628,
+              24.7869713
+            ],
+            [
+              -107.3985501,
+              24.787348
+            ],
+            [
+              -107.3986855,
+              24.7873711
+            ],
+            [
+              -107.3987633,
+              24.7869943
+            ],
+            [
+              -107.398628,
+              24.7869713
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-z",
+        "clave": "Z",
+        "nombre": "Edificio Z",
+        "descripcion": "Aulas por registrar. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3967168,
+              24.7857136
+            ],
+            [
+              -107.3966696,
+              24.7859187
+            ],
+            [
+              -107.3968103,
+              24.7859454
+            ],
+            [
+              -107.3968575,
+              24.7857403
+            ],
+            [
+              -107.3967168,
+              24.7857136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-3",
+        "clave": "3",
+        "nombre": "Laboratorio de Electrónica (Edificio 3)",
+        "descripcion": "Laboratorio de Electrónica, también conocido como Edificio 3. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3963233,
+              24.785613
+            ],
+            [
+              -107.3962444,
+              24.7858427
+            ],
+            [
+              -107.39649,
+              24.7859121
+            ],
+            [
+              -107.3965688,
+              24.7856824
+            ],
+            [
+              -107.3963233,
+              24.785613
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-comedor",
+        "clave": "COM",
+        "nombre": "La Cafe (Comedor)",
+        "descripcion": "Comedor del plantel, conocido como La Cafe. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3975242,
+              24.7884178
+            ],
+            [
+              -107.3974846,
+              24.7886492
+            ],
+            [
+              -107.3977312,
+              24.788684
+            ],
+            [
+              -107.3977708,
+              24.7884526
+            ],
+            [
+              -107.3975242,
+              24.7884178
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-biblioteca",
+        "clave": "I",
+        "nombre": "Biblioteca (Edificio I)",
+        "descripcion": "Biblioteca del plantel. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3976297,
+              24.7890422
+            ],
+            [
+              -107.3972387,
+              24.7889984
+            ],
+            [
+              -107.3972766,
+              24.7887186
+            ],
+            [
+              -107.3976676,
+              24.7887624
+            ],
+            [
+              -107.3976297,
+              24.7890422
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-administrativo",
+        "clave": "ADM",
+        "nombre": "Edificio Administrativo",
+        "descripcion": "Oficinas administrativas del ITC. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3961917,
+              24.7885934
+            ],
+            [
+              -107.3960838,
+              24.7890188
+            ],
+            [
+              -107.3963977,
+              24.7890844
+            ],
+            [
+              -107.3965057,
+              24.7886591
+            ],
+            [
+              -107.3961917,
+              24.7885934
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-canchas",
+        "clave": "CB",
+        "nombre": "Canchas de básquetbol y voleibol",
+        "descripcion": "Canchas de básquetbol y voleibol junto al canal, al sur del Edificio W. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3973822,
+              24.7864631
+            ],
+            [
+              -107.3969072,
+              24.7863832
+            ],
+            [
+              -107.3968498,
+              24.7866683
+            ],
+            [
+              -107.3973248,
+              24.7867482
+            ],
+            [
+              -107.3973822,
+              24.7864631
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-futbol",
+        "clave": "CF",
+        "nombre": "Campo de fútbol y pista de atletismo",
+        "descripcion": "Campo de fútbol con pista de atletismo, al poniente del canal. Contorno tomado de OpenStreetMap.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3998001,
+              24.7870134
+            ],
+            [
+              -107.3997998,
+              24.7869983
+            ],
+            [
+              -107.3997989,
+              24.7869455
+            ],
+            [
+              -107.3992979,
+              24.78678
+            ],
+            [
+              -107.3992472,
+              24.7867785
+            ],
+            [
+              -107.3992051,
+              24.7867848
+            ],
+            [
+              -107.3991125,
+              24.7868047
+            ],
+            [
+              -107.3990705,
+              24.7868186
+            ],
+            [
+              -107.3989785,
+              24.7868687
+            ],
+            [
+              -107.3989451,
+              24.7868903
+            ],
+            [
+              -107.3988788,
+              24.7869638
+            ],
+            [
+              -107.3988458,
+              24.7870081
+            ],
+            [
+              -107.3988378,
+              24.7870305
+            ],
+            [
+              -107.3988099,
+              24.7873766
+            ],
+            [
+              -107.3988002,
+              24.7877911
+            ],
+            [
+              -107.3988006,
+              24.7878137
+            ],
+            [
+              -107.3988024,
+              24.7879193
+            ],
+            [
+              -107.398838,
+              24.788026
+            ],
+            [
+              -107.3988557,
+              24.7880717
+            ],
+            [
+              -107.3988991,
+              24.7881409
+            ],
+            [
+              -107.3991042,
+              24.7882826
+            ],
+            [
+              -107.3993073,
+              24.7883112
+            ],
+            [
+              -107.3997456,
+              24.7882637
+            ],
+            [
+              -107.3997944,
+              24.7871716
+            ],
+            [
+              -107.3998001,
+              24.7870134
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-beisbol",
+        "clave": "BE",
+        "nombre": "Campo de béisbol",
+        "descripcion": "Campo de béisbol, al sureste del plantel. Contorno aproximado tomado del mapa oficial.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3959492,
+              24.7866813
+            ],
+            [
+              -107.3953174,
+              24.7868052
+            ],
+            [
+              -107.395103,
+              24.7867058
+            ],
+            [
+              -107.3949814,
+              24.7856927
+            ],
+            [
+              -107.3959837,
+              24.7856505
+            ],
+            [
+              -107.3960654,
+              24.7861894
+            ],
+            [
+              -107.3959492,
+              24.7866813
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edif-auditorio",
+        "clave": "F4",
+        "nombre": "Gimnasio-Auditorio \"Colombiano\"",
+        "descripcion": "Gimnasio-Auditorio Prof. Alfonso Galvis Riestra \"Colombiano\", al sur del campo de béisbol. Contorno aproximado tomado del mapa oficial.",
+        "foto": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.3959945,
+              24.7855072
+            ],
+            [
+              -107.3957184,
+              24.7854806
+            ],
+            [
+              -107.3957077,
+              24.7851023
+            ],
+            [
+              -107.3960044,
+              24.7851405
+            ],
+            [
+              -107.3959945,
+              24.7855072
+            ]
+          ]
+        ]
+      }
     }
   ]
 }

@@ -164,3 +164,15 @@ body {
     padding: 26px;
   }
 }
+
+.boton-secundario {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}

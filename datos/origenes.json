@@ -1,4 +1,20 @@
 [
-  { "id": "principal", "nombre": "Entrada principal (ejemplo)", "lat": 24.7905, "lng": -107.3987 },
-  { "id": "estacionamiento", "nombre": "Estacionamiento (ejemplo)", "lat": 24.7893, "lng": -107.3995 }
+  {
+    "id": "principal",
+    "nombre": "Entrada de Sistemas",
+    "lat": 24.7893449,
+    "lng": -107.398111
+  },
+  {
+    "id": "entrada-2",
+    "nombre": "Entrada del Bronco",
+    "lat": 24.789337,
+    "lng": -107.3969839
+  },
+  {
+    "id": "entrada-3",
+    "nombre": "Entrada de Dirección",
+    "lat": 24.7890755,
+    "lng": -107.3959793
+  }
 ]

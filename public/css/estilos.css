@@ -84,7 +84,7 @@ input[type='search'] {
 .resultados li:hover { background: var(--guinda-claro); }
 .resultados small { display: block; color: var(--gris); }
 
-.ficha { margin-top: 1rem; padding: 1rem; border-radius: 12px; background: var(--guinda-claro); }
+.ficha { margin-top: 0; padding: 1rem; border-radius: 12px; background: var(--guinda-claro); }
 .ficha h2 { margin: 0 0 0.25rem; font-size: 1.1rem; }
 .ficha img { width: 100%; border-radius: 8px; margin: 0.5rem 0; }
 .ficha button {
@@ -97,6 +97,15 @@ input[type='search'] {
   color: #fff;
   font: inherit;
   cursor: pointer;
+}
+.ficha label { display: block; margin-top: 0.75rem; }
+.ficha .volver {
+  min-height: 36px;
+  margin: 0 0 0.5rem;
+  padding: 0 0.5rem;
+  background: transparent;
+  color: var(--guinda);
+  font-weight: 600;
 }
 .ficha select { min-height: 44px; font: inherit; width: 100%; margin-top: 0.5rem; }
 
@@ -329,3 +338,25 @@ input[type='search'] {
     font-size: 11px;
   }
 }
+
+/* Ligar horario con el mapa */
+.boton-principal {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--guinda);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.horario-clase[role='button'] { cursor: pointer; }
+.horario-clase[role='button']:hover { outline: 2px solid var(--guinda); }
+.horario-clase.sin-ubicacion { opacity: 0.75; }
+
+.horario-ayuda { font-size: 13px; }
+
+.aviso { color: var(--gris); font-size: 0.875rem; }

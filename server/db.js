@@ -1,4 +1,4 @@
-import Database from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +10,6 @@ if (!existsSync(archivo)) {
   process.exit(1);
 }
 
-const db = new Database(archivo, { readonly: true });
-db.pragma('foreign_keys = ON');
+const db = new DatabaseSync(archivo, { readOnly: true });
 
 export default db;

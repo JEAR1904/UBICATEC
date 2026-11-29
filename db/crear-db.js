@@ -16,11 +16,12 @@ db.exec(readFileSync(path.join(aqui, 'esquema.sql'), 'utf8'));
 
 const cargar = () => {
   const edificio = db.prepare(
-    'INSERT INTO edificio (id, clave, nombre, descripcion, poligono, foto) VALUES (?, ?, ?, ?, ?, ?)',
+    'INSERT INTO edificio (id, clave, nombre, descripcion, poligono, foto, puerta) VALUES (?, ?, ?, ?, ?, ?, ?)',
   );
   for (const f of leer('edificios.geojson').features) {
     const p = f.properties;
-    edificio.run(p.id, p.clave, p.nombre, p.descripcion, JSON.stringify(f.geometry), p.foto);
+    edificio.run(p.id, p.clave, p.nombre, p.descripcion, JSON.stringify(f.geometry), p.foto,
+      p.puerta ? JSON.stringify(p.puerta) : null);
   }
 
   const espacio = db.prepare(`INSERT INTO espacio

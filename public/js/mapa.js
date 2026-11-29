@@ -72,12 +72,13 @@ function marcador(e, { radio = 9, etiqueta } = {}) {
 }
 
 // Lugar elegido: su marcador y su edificio resaltado.
-export function enfocar(espacio) {
+// Con centrar = false no mueve el mapa (lo hace la ruta al dibujarse).
+export function enfocar(espacio, centrar = true) {
   capaSeleccion.clearLayers();
   const id = espacio.edificio_id ?? espacio.edificio;
   if (!edificiosConClase.has(id)) edificios.get(id)?.addTo(capaSeleccion);
   const m = marcador(espacio).addTo(capaSeleccion);
-  mapa.setView([espacio.lat, espacio.lng], 19);
+  if (centrar) acercar(espacio);
   m.openTooltip();
 }
 
@@ -88,12 +89,22 @@ export function marcarClase(espacio, texto) {
   marcador(espacio, { radio: 10, etiqueta: texto }).addTo(capaClase).openTooltip();
 }
 
-export function dibujarRuta(feature) {
+export function acercar(espacio) {
+  mapa.stop(); // si hay una animación de zoom en curso, Leaflet ignoraría el nuevo encuadre
+  mapa.setView([espacio.lat, espacio.lng], 19);
+}
+
+// Dibuja la ruta y encuadra el mapa para que se vea completa.
+// Si no hay línea (mismo edificio o sin ruta), acerca al lugar.
+export function dibujarRuta(feature, espacio) {
   capaRuta.clearLayers();
-  // mismo edificio: no hay línea que dibujar, el lugar ya está enfocado
-  if (!feature || feature.geometry.type !== 'LineString') return;
+  if (!feature || feature.geometry.type !== 'LineString') {
+    if (espacio) acercar(espacio);
+    return;
+  }
   const linea = L.geoJSON(feature, { style: { color: '#dc2626', weight: 5, dashArray: '8 6' } });
   linea.addTo(capaRuta);
+  mapa.stop();
   mapa.fitBounds(linea.getBounds(), { padding: [40, 40] });
 }
 

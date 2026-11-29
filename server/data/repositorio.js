@@ -16,7 +16,7 @@ export function edificios() {
   const filas = db.prepare('SELECT * FROM edificio ORDER BY clave').all();
   return {
     type: 'FeatureCollection',
-    features: filas.map(({ poligono, ...props }) => ({
+    features: filas.map(({ poligono, puerta, ...props }) => ({
       type: 'Feature',
       properties: props,
       geometry: JSON.parse(poligono),
@@ -145,8 +145,12 @@ const conPlanta = (e) => (e.planta ? ` (${e.planta})` : '');
 function buscarOrigen(origenId) {
   const entrada = db.prepare('SELECT * FROM origen WHERE id = ?').get(origenId);
   if (entrada) return entrada;
-  const edificio = db.prepare('SELECT id, nombre, poligono FROM edificio WHERE id = ?').get(origenId);
+  const edificio = db.prepare('SELECT id, nombre, poligono, puerta FROM edificio WHERE id = ?').get(origenId);
   if (!edificio) return null;
+  if (edificio.puerta) {
+    const [lng, lat] = JSON.parse(edificio.puerta);
+    return { id: edificio.id, nombre: edificio.nombre, lng, lat, edificio: true };
+  }
   const anillo = JSON.parse(edificio.poligono).coordinates[0].slice(0, -1);
   const lng = anillo.reduce((s, c) => s + c[0], 0) / anillo.length;
   const lat = anillo.reduce((s, c) => s + c[1], 0) / anillo.length;
@@ -172,8 +176,16 @@ function rutaPorAndadores(espacioId, origenId) {
       geometry: { type: 'Point', coordinates: [destino.lng, destino.lat] },
     };
   }
-  const r = calcularRuta([origen.lng, origen.lat], [destino.lng, destino.lat]);
+  // Si el edificio tiene puerta registrada, la ruta llega a la puerta y de ahí al lugar.
+  const fila = db.prepare('SELECT puerta FROM edificio WHERE id = ?').get(destino.edificio_id);
+  const puerta = fila?.puerta && JSON.parse(fila.puerta);
+  const r = calcularRuta([origen.lng, origen.lat], puerta || [destino.lng, destino.lat]);
   if (!r) return null;
+  if (puerta) {
+    const ultimo = [destino.lng, destino.lat];
+    r.metros += Math.hypot((ultimo[0] - puerta[0]) * 101000, (ultimo[1] - puerta[1]) * 110540);
+    r.coordenadas.push(ultimo);
+  }
   const minutos = Math.max(1, Math.round(r.metros / 1.3 / 60)); // caminando a ~1.3 m/s
   return {
     type: 'Feature',

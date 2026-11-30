@@ -337,9 +337,10 @@ async function cargarPerfil() {
 
     const alumno = await respuesta.json();
 
-    // Visitante: sin "Mi horario" ni "Mi siguiente clase".
+    // Visitante: sin "Mi horario", "Mi siguiente clase" ni "Docentes" (datos sensibles).
     if (alumno.visitante) {
       document.querySelector('#pestana-horario').hidden = true;
+      document.querySelector('#pestana-docentes').hidden = true;
       document.querySelector('#btn-logout').textContent = 'Iniciar sesión';
       return alumno;
     }

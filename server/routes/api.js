@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import * as repo from '../data/repositorio.js';
+import { alumnoDeSesion, soloAlumnosConSesion } from './auth.js';
 
 const router = Router();
 
@@ -19,8 +20,13 @@ router.get('/espacios/:id/ruta', (req, res) => {
 
 router.get('/origenes', (_req, res) => res.json(repo.origenes()));
 
-router.get('/buscar', (req, res) => res.json(repo.buscar(req.query.q || '')));
+router.get('/buscar', (req, res) => {
+  const resultado = repo.buscar(req.query.q || '');
+  // Un visitante no recibe docentes en la búsqueda general.
+  if (!alumnoDeSesion(req)) resultado.docentes = [];
+  res.json(resultado);
+});
 
-router.get('/docentes', (req, res) => res.json(repo.docentes({ q: req.query.q })));
+router.get('/docentes', soloAlumnosConSesion, (req, res) => res.json(repo.docentes({ q: req.query.q })));
 
 export default router;

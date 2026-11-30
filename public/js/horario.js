@@ -177,13 +177,12 @@ function mostrarTabla(clases) {
 }
 
 // La clase anterior (si hay) se ofrece como origen de la ruta; el alumno puede cambiarlo.
-// automatica: la ruta se dibuja sola (botón "Mi siguiente clase"); si no, en celular se pide con "Cómo llegar".
-function abrirEnMapa(espacioId, anterior = null, automatica = false) {
+function abrirEnMapa(espacioId, anterior = null) {
   const origenClase = anterior && {
     edificioId: anterior.edificio_id,
     texto: `Mi clase anterior: ${anterior.materia} (${anterior.aula})`,
   };
-  window.dispatchEvent(new CustomEvent('ubicatec:abrir-lugar', { detail: { espacioId, origenClase, automatica } }));
+  window.dispatchEvent(new CustomEvent('ubicatec:abrir-lugar', { detail: { espacioId, origenClase } }));
 }
 
 // Última clase del mismo día que termina antes de que empiece esta.
@@ -219,7 +218,7 @@ export async function irASiguienteClase() {
   const clases = await consultar('horario');
   const clase = buscarSiguienteClase(clases);
   if (!clase) return null;
-  if (clase.espacio_id) abrirEnMapa(clase.espacio_id, buscarClaseAnterior(clases, clase), true);
+  if (clase.espacio_id) abrirEnMapa(clase.espacio_id, buscarClaseAnterior(clases, clase));
   return clase;
 }
 

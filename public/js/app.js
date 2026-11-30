@@ -145,15 +145,12 @@ function mostrarFicha(visible) {
 }
 
 // origenClase: { edificioId, texto } cuando se abre desde el horario y hubo una clase antes.
-// automatica: dibuja la ruta en cuanto se abre ("Mi siguiente clase"). En computadora siempre es automática.
-function abrirFicha(espacioId, origenClase = null, automatica = false) {
+function abrirFicha(espacioId, origenClase = null) {
   const e = [...espaciosPorEdificio.values()].flat().find((x) => x.id === espacioId);
-  if (e) abrirEdificio(e.edificio, e.id, origenClase, automatica);
+  if (e) abrirEdificio(e.edificio, e.id, origenClase);
 }
 
-function abrirEdificio(edificioId, espacioId, origenClase = null, automatica = false) {
-  // En celular, salvo con "Mi siguiente clase", la ruta se pide con el botón "Cómo llegar".
-  const conBoton = esCelular() && !automatica;
+function abrirEdificio(edificioId, espacioId, origenClase = null) {
   const ed = edificiosOrigen.find((x) => x.id === edificioId);
   const lugares = espaciosPorEdificio.get(edificioId) ?? [];
   if (!ed || !lugares.length) return;
@@ -173,7 +170,6 @@ function abrirEdificio(edificioId, espacioId, origenClase = null, automatica = f
       <optgroup label="Entradas">${origenes.map((o) => `<option value="${o.id}">${o.nombre}</option>`).join('')}</optgroup>
       <optgroup label="Estoy en un edificio">${edificiosOrigen.map((o) => `<option value="${o.id}">${o.nombre}</option>`).join('')}</optgroup>
     </select>
-    ${conBoton ? '<button id="ver-ruta" class="boton-principal">Cómo llegar</button>' : ''}
     <p id="indicaciones"></p>`;
 
   const destinoActual = () => (elegir ? $('#destino').value : lugares[0].id);
@@ -193,7 +189,7 @@ function abrirEdificio(edificioId, espacioId, origenClase = null, automatica = f
     if (espacioId) $('#destino').value = espacioId;
     $('#destino').addEventListener('change', () => {
       elegirLugar(destinoActual());
-      if (!conBoton) mostrarRuta(destinoActual());
+      mostrarRuta(destinoActual());
     });
   }
   $('#volver').addEventListener('click', () => {
@@ -201,25 +197,11 @@ function abrirEdificio(edificioId, espacioId, origenClase = null, automatica = f
     mapa.limpiarRuta();
     history.replaceState(null, '', location.pathname);
   });
-  elegirLugar(destinoActual());
-  mostrarFicha(true);
-  if (conBoton) {
-    // Al cambiar el origen se borra la ruta anterior; "Cómo llegar" la dibuja y cierra el menú para ver el mapa.
-    $('#origen').addEventListener('change', () => {
-      mapa.limpiarRuta();
-      $('#indicaciones').textContent = '';
-    });
-    $('#ver-ruta').addEventListener('click', async () => {
-      await mostrarRuta(destinoActual());
-      abrirPanel(false);
-    });
-    return;
-  }
   // La ruta se muestra en cuanto se abre la ficha y se recalcula al cambiar el origen.
   $('#origen').addEventListener('change', () => mostrarRuta(destinoActual()));
-  mostrarRuta(destinoActual()).then(() => {
-    if (automatica && esCelular()) abrirPanel(false); // "Mi siguiente clase": directo al mapa
-  });
+  elegirLugar(destinoActual());
+  mostrarFicha(true);
+  mostrarRuta(destinoActual());
 }
 
 // ---------- Abrir un lugar desde otra vista (p. ej. "Mi horario") ----------
@@ -229,9 +211,9 @@ function irALugares() {
 }
 
 window.addEventListener('ubicatec:abrir-lugar', async (ev) => {
-  const { espacioId, origenClase, automatica } = ev.detail;
+  const { espacioId, origenClase } = ev.detail;
   irALugares();
-  abrirFicha(espacioId, origenClase, automatica);
+  abrirFicha(espacioId, origenClase);
 });
 
 async function mostrarRuta(id) {
@@ -242,6 +224,8 @@ async function mostrarRuta(id) {
     mapa.dibujarRuta(ruta, espacio);
     $('#indicaciones').textContent = ruta.properties.indicaciones ?? '';
     $('#indicaciones').classList.toggle('aviso', Boolean(ruta.properties.aproximada));
+    // En celular, en cuanto sale la ruta se cierra el menú para ver el mapa (con ☰ se vuelve a abrir).
+    if (esCelular()) abrirPanel(false);
   } catch {
     mapa.dibujarRuta(null, espacio);
     $('#indicaciones').textContent = 'Todavía no hay ruta registrada desde ese punto.';

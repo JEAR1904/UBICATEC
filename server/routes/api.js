@@ -20,13 +20,25 @@ router.get('/espacios/:id/ruta', (req, res) => {
 
 router.get('/origenes', (_req, res) => res.json(repo.origenes()));
 
+// Departamentos que puede ver el alumno con sesión; null si es visitante.
+function departamentosDelAlumno(req) {
+  const alumnoId = alumnoDeSesion(req);
+  if (!alumnoId) return null;
+  const alumno = repo.perfilAlumno(alumnoId);
+  return alumno ? repo.departamentosVisibles(alumno.carrera) : [];
+}
+
 router.get('/buscar', (req, res) => {
-  const resultado = repo.buscar(req.query.q || '');
+  const departamentos = departamentosDelAlumno(req);
+  const resultado = repo.buscar(req.query.q || '', { departamentos: departamentos || [] });
   // Un visitante no recibe docentes en la búsqueda general.
-  if (!alumnoDeSesion(req)) resultado.docentes = [];
+  if (!departamentos) resultado.docentes = [];
   res.json(resultado);
 });
 
-router.get('/docentes', soloAlumnosConSesion, (req, res) => res.json(repo.docentes({ q: req.query.q })));
+// Cada alumno ve los docentes de su carrera y los administrativos.
+router.get('/docentes', soloAlumnosConSesion, (req, res) =>
+  res.json(repo.docentes({ q: req.query.q, departamentos: departamentosDelAlumno(req) })),
+);
 
 export default router;

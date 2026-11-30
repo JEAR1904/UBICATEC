@@ -39,7 +39,7 @@ Si cambias algo en `datos/` o en `db/esquema.sql`, vuelve a correr `npm run db:c
 
 ## Cómo entrar
 
-UbicaTec usa un **Ámbar simulado** (no hay acceso al Ámbar real): los alumnos entran con su número de control y ven "Mi horario"; los visitantes entran con el botón **Entrar como visitante** y ven el mapa y los lugares. La pestaña **Docentes** solo la ven los alumnos con sesión, porque son datos sensibles.
+UbicaTec usa un **Ámbar simulado** (no hay acceso al Ámbar real): los alumnos entran con su número de control y ven "Mi horario"; los visitantes entran con el botón **Entrar como visitante** y ven el mapa y los lugares. La pestaña **Docentes** solo la ven los alumnos con sesión, porque son datos sensibles, y cada alumno ve solo a los docentes de su carrera y a los administrativos (Ciencias Económico-Administrativas). La relación carrera → departamento está en `server/data/repositorio.js`.
 
 - Las cuentas de prueba salen de `datos/alumnos.local.json`. Todas usan la contraseña `password` (solo para pruebas).
 - Cada aula del horario debe existir en `datos/espacios.json` con la misma clave (por ejemplo `EB02`); si falta alguna, `npm run db:crear` avisa cuál.

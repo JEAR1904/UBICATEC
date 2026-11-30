@@ -676,8 +676,8 @@
       "properties": {
         "id": "edif-g",
         "clave": "G",
-        "nombre": "Edificio G",
-        "descripcion": "Aulas por registrar. Contorno tomado de OpenStreetMap.",
+        "nombre": "Oficinas de Extraescolares (Edificio G)",
+        "descripcion": "Oficinas del Departamento de Actividades Extraescolares. Contorno tomado de OpenStreetMap.",
         "foto": null
       },
       "geometry": {

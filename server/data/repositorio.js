@@ -60,8 +60,30 @@ export function ruta(espacioId, origenId = 'principal') {
   };
 }
 
+// Qué departamento corresponde a cada carrera (para mostrar solo los docentes de la carrera del alumno).
+const DEPARTAMENTO_POR_CARRERA = {
+  'Ingeniería en Sistemas Computacionales': 'Sistemas y Computación',
+  'Ingeniería Informática': 'Sistemas y Computación',
+  'Ingeniería en Tecnologías de la Información y Comunicaciones': 'Sistemas y Computación',
+  'Ingeniería Industrial': 'Ingeniería Industrial',
+  'Ingeniería Bioquímica': 'Ingeniería Bioquímica',
+  'Ingeniería Mecatrónica': 'Ingeniería Mecatrónica',
+  'Ingeniería Eléctrica': 'Ingeniería Eléctrica',
+  'Ingeniería en Gestión Empresarial': 'Ciencias Económico-Administrativas',
+};
+
+// Departamentos que ve cualquier alumno, sin importar su carrera (personal administrativo).
+const DEPARTAMENTOS_PARA_TODOS = ['Ciencias Económico-Administrativas'];
+
+// Departamentos de docentes que puede ver un alumno según su carrera.
+export function departamentosVisibles(carrera) {
+  const propio = DEPARTAMENTO_POR_CARRERA[carrera];
+  return [...new Set([propio, ...DEPARTAMENTOS_PARA_TODOS].filter(Boolean))];
+}
+
 // RNF-03: solo se consulta la vista docente_publico (docentes autorizados).
-export function docentes({ q } = {}) {
+// departamentos: si se indica, solo se devuelven docentes de esos departamentos.
+export function docentes({ q, departamentos } = {}) {
   const lista = db
     .prepare(
       `SELECT d.*, e.nombre AS espacio_nombre
@@ -74,18 +96,19 @@ export function docentes({ q } = {}) {
   );
   const n = normalizar(q);
   return lista
+    .filter((d) => !departamentos || departamentos.includes(d.departamento))
     .filter((d) => !n || normalizar(d.nombre).includes(n) || normalizar(d.departamento).includes(n))
     .map((d) => ({ ...d, espacio: d.espacio_id, horario: horarios.all(d.id) }));
 }
 
 // RF-03: sin distinguir acentos ni mayúsculas.
-export function buscar(q) {
+export function buscar(q, { departamentos } = {}) {
   const n = normalizar(q);
   if (!n) return { espacios: [], docentes: [] };
   const lugares = espacios().filter(
     (e) => normalizar(e.nombre).includes(n) || normalizar(e.clave).includes(n),
   );
-  return { espacios: lugares, docentes: docentes({ q }) };
+  return { espacios: lugares, docentes: docentes({ q, departamentos }) };
 }
 
 

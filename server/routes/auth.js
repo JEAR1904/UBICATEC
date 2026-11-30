@@ -46,6 +46,21 @@ function soloAlumnos(req, res, next) {
   next();
 }
 
+// Devuelve el id del alumno con sesión activa, o null si es visitante o no hay sesión.
+export function alumnoDeSesion(req) {
+  const sesion = sesiones.get(obtenerToken(req));
+  if (!sesion || sesion.expira <= Date.now()) return null;
+  return sesion.alumnoId || null;
+}
+
+// Los datos de docentes son sensibles: solo los ven alumnos con sesión iniciada.
+export function soloAlumnosConSesion(req, res, next) {
+  if (!alumnoDeSesion(req)) {
+    return res.status(403).json({ error: 'Inicia sesión como alumno para ver a los docentes' });
+  }
+  next();
+}
+
 function crearSesion(res, req, alumnoId) {
   const token = randomBytes(32).toString('hex');
   sesiones.set(token, { alumnoId, expira: Date.now() + DURACION });
@@ -108,7 +123,7 @@ router.post('/login', (req, res) => {
   });
 });
 
-// Entrar sin cuenta: ve el mapa, lugares y docentes, pero no "Mi horario".
+// Entrar sin cuenta: ve el mapa y los lugares, pero no "Mi horario" ni los docentes.
 router.post('/visitante', (req, res) => {
   limpiarSesionesVencidas();
   sesiones.delete(obtenerToken(req));

@@ -122,6 +122,17 @@ async function actualizarLugares() {
   mostrarLugares(lista);
 }
 
+// ---------- Menú del panel en celular ----------
+// En celular el panel (lista, docentes, ficha) es un menú que se abre y se cierra con el botón ☰.
+const esCelular = () => window.matchMedia('(max-width: 768px)').matches;
+
+function abrirPanel(abrir) {
+  const boton = $('#btn-menu');
+  $('.panel').classList.toggle('abierto', abrir);
+  boton.setAttribute('aria-expanded', String(abrir));
+  boton.textContent = abrir ? '✕ Cerrar' : '☰ Menú';
+}
+
 // ---------- Ficha del edificio (RF-05, RF-06) ----------
 // La ficha reemplaza a la lista (botón "Volver") para que no quede hasta abajo.
 function mostrarFicha(visible) {
@@ -130,15 +141,26 @@ function mostrarFicha(visible) {
   $('#vista-lugares').hidden = visible || vista !== 'lugares';
   $('#vista-docentes').hidden = visible || vista !== 'docentes';
   $('.panel').scrollTop = 0;
+  if (visible && esCelular()) abrirPanel(true);
 }
 
 // origenClase: { edificioId, texto } cuando se abre desde el horario y hubo una clase antes.
-function abrirFicha(espacioId, origenClase = null) {
+// masCercana: el origen por defecto es la entrada con la ruta más corta ("Mi siguiente clase").
+function abrirFicha(espacioId, origenClase = null, masCercana = false) {
   const e = [...espaciosPorEdificio.values()].flat().find((x) => x.id === espacioId);
-  if (e) abrirEdificio(e.edificio, e.id, origenClase);
+  if (e) abrirEdificio(e.edificio, e.id, origenClase, masCercana);
 }
 
-function abrirEdificio(edificioId, espacioId, origenClase = null) {
+// Entrada con la ruta a pie más corta hasta el lugar (null si ninguna tiene ruta).
+async function entradaMasCercana(espacioId) {
+  const rutas = await Promise.all(
+    origenes.map((o) => api.ruta(espacioId, o.id).then((r) => ({ id: o.id, metros: r.properties.metros ?? Infinity })).catch(() => null)),
+  );
+  const conRuta = rutas.filter((r) => r && Number.isFinite(r.metros)).sort((a, b) => a.metros - b.metros);
+  return conRuta[0]?.id ?? null;
+}
+
+async function abrirEdificio(edificioId, espacioId, origenClase = null, masCercana = false) {
   const ed = edificiosOrigen.find((x) => x.id === edificioId);
   const lugares = espaciosPorEdificio.get(edificioId) ?? [];
   if (!ed || !lugares.length) return;
@@ -189,6 +211,15 @@ function abrirEdificio(edificioId, espacioId, origenClase = null) {
   $('#origen').addEventListener('change', () => mostrarRuta(destinoActual()));
   elegirLugar(destinoActual());
   mostrarFicha(true);
+  // "Mi siguiente clase": si no viene de otra clase, arranca desde la entrada más cercana (se puede cambiar).
+  if (masCercana && !origenClase) {
+    const cercana = await entradaMasCercana(destinoActual());
+    const opcion = cercana && $(`#origen option[value="${cercana}"]`);
+    if (opcion) {
+      opcion.selected = true;
+      opcion.textContent += ' (la más cercana)';
+    }
+  }
   mostrarRuta(destinoActual());
 }
 
@@ -199,9 +230,9 @@ function irALugares() {
 }
 
 window.addEventListener('ubicatec:abrir-lugar', async (ev) => {
-  const { espacioId, origenClase } = ev.detail;
+  const { espacioId, origenClase, masCercana } = ev.detail;
   irALugares();
-  abrirFicha(espacioId, origenClase);
+  abrirFicha(espacioId, origenClase, masCercana);
 });
 
 async function mostrarRuta(id) {
@@ -212,6 +243,8 @@ async function mostrarRuta(id) {
     mapa.dibujarRuta(ruta, espacio);
     $('#indicaciones').textContent = ruta.properties.indicaciones ?? '';
     $('#indicaciones').classList.toggle('aviso', Boolean(ruta.properties.aproximada));
+    // En celular, en cuanto sale la ruta se cierra el menú para ver el mapa (con ☰ se vuelve a abrir).
+    if (esCelular()) abrirPanel(false);
   } catch {
     mapa.dibujarRuta(null, espacio);
     $('#indicaciones').textContent = 'Todavía no hay ruta registrada desde ese punto.';
@@ -256,6 +289,8 @@ function conectarEventos() {
   });
   $('#buscar-docente').addEventListener('input', actualizarDocentes);
 
+  $('#btn-menu').addEventListener('click', () => abrirPanel(!$('.panel').classList.contains('abierto')));
+
   $('#filtros').addEventListener('click', (ev) => {
     const boton = ev.target.closest('.filtro');
     if (!boton) return;
@@ -281,6 +316,7 @@ function conectarEventos() {
 
         if (vista === 'docentes') actualizarDocentes();
         if (vista === 'lugares') actualizarLugares();
+        if (esCelular()) abrirPanel(true);
       }
     }),
   );
@@ -337,9 +373,10 @@ async function cargarPerfil() {
 
     const alumno = await respuesta.json();
 
-    // Visitante: sin "Mi horario" ni "Mi siguiente clase".
+    // Visitante: sin "Mi horario", "Mi siguiente clase" ni "Docentes" (datos sensibles).
     if (alumno.visitante) {
       document.querySelector('#pestana-horario').hidden = true;
+      document.querySelector('#pestana-docentes').hidden = true;
       document.querySelector('#btn-logout').textContent = 'Iniciar sesión';
       return alumno;
     }

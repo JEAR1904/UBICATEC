@@ -110,9 +110,47 @@ input[type='search'] {
 .ficha select { min-height: 44px; font: inherit; width: 100%; margin-top: 0.5rem; }
 
 /* RF-08: celular y tableta. El panel pasa abajo del mapa. */
+/* Botón ☰ del menú: solo en celular */
+.btn-menu { display: none; }
+
+/* Celular: el mapa ocupa toda la pantalla y el panel es un menú que sube desde abajo. */
 @media (max-width: 768px) {
-  .contenido { flex-direction: column-reverse; }
-  .panel { width: 100%; max-height: 45vh; border-right: 0; border-top: 1px solid var(--borde); }
+  .contenido { position: relative; flex-direction: column; }
+  .panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1100; /* encima de los controles de Leaflet */
+    width: 100%;
+    max-height: 65%;
+    background: var(--fondo);
+    border-right: 0;
+    border-top: 1px solid var(--borde);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(105%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+  .panel.abierto { transform: none; visibility: visible; }
+  .btn-menu {
+    display: block;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1200;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 22px;
+    background: var(--guinda);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+  }
 }
 
 .etiqueta {
@@ -158,13 +196,31 @@ input[type='search'] {
     width: 100%;
   }
 
+  /* Todas las pestañas (y Cerrar sesión) en una sola fila */
   .pestanas {
-    flex-wrap: wrap;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 2px;
   }
+
+  .pestana {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 0.25rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  #btn-logout { flex-grow: 1.35; } /* el texto más largo */
 
   #nombre-alumno {
     font-size: 12px;
   }
+}
+
+/* Celulares angostos (360 px o menos): letra más chica para que quepan las 4 pestañas */
+@media (max-width: 380px) {
+  .encabezado { padding: 0.5rem 0.25rem; }
+  .pestana { font-size: 0.75rem; padding: 0 0.125rem; }
 }
 
 /* Horario academico */

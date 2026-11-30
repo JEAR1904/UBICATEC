@@ -122,6 +122,17 @@ async function actualizarLugares() {
   mostrarLugares(lista);
 }
 
+// ---------- Menú del panel en celular ----------
+// En celular el panel (lista, docentes, ficha) es un menú que se abre y se cierra con el botón ☰.
+const esCelular = () => window.matchMedia('(max-width: 768px)').matches;
+
+function abrirPanel(abrir) {
+  const boton = $('#btn-menu');
+  $('.panel').classList.toggle('abierto', abrir);
+  boton.setAttribute('aria-expanded', String(abrir));
+  boton.textContent = abrir ? '✕ Cerrar' : '☰ Menú';
+}
+
 // ---------- Ficha del edificio (RF-05, RF-06) ----------
 // La ficha reemplaza a la lista (botón "Volver") para que no quede hasta abajo.
 function mostrarFicha(visible) {
@@ -130,15 +141,19 @@ function mostrarFicha(visible) {
   $('#vista-lugares').hidden = visible || vista !== 'lugares';
   $('#vista-docentes').hidden = visible || vista !== 'docentes';
   $('.panel').scrollTop = 0;
+  if (visible && esCelular()) abrirPanel(true);
 }
 
 // origenClase: { edificioId, texto } cuando se abre desde el horario y hubo una clase antes.
-function abrirFicha(espacioId, origenClase = null) {
+// automatica: dibuja la ruta en cuanto se abre ("Mi siguiente clase"). En computadora siempre es automática.
+function abrirFicha(espacioId, origenClase = null, automatica = false) {
   const e = [...espaciosPorEdificio.values()].flat().find((x) => x.id === espacioId);
-  if (e) abrirEdificio(e.edificio, e.id, origenClase);
+  if (e) abrirEdificio(e.edificio, e.id, origenClase, automatica);
 }
 
-function abrirEdificio(edificioId, espacioId, origenClase = null) {
+function abrirEdificio(edificioId, espacioId, origenClase = null, automatica = false) {
+  // En celular, salvo con "Mi siguiente clase", la ruta se pide con el botón "Cómo llegar".
+  const conBoton = esCelular() && !automatica;
   const ed = edificiosOrigen.find((x) => x.id === edificioId);
   const lugares = espaciosPorEdificio.get(edificioId) ?? [];
   if (!ed || !lugares.length) return;
@@ -158,6 +173,7 @@ function abrirEdificio(edificioId, espacioId, origenClase = null) {
       <optgroup label="Entradas">${origenes.map((o) => `<option value="${o.id}">${o.nombre}</option>`).join('')}</optgroup>
       <optgroup label="Estoy en un edificio">${edificiosOrigen.map((o) => `<option value="${o.id}">${o.nombre}</option>`).join('')}</optgroup>
     </select>
+    ${conBoton ? '<button id="ver-ruta" class="boton-principal">Cómo llegar</button>' : ''}
     <p id="indicaciones"></p>`;
 
   const destinoActual = () => (elegir ? $('#destino').value : lugares[0].id);
@@ -177,7 +193,7 @@ function abrirEdificio(edificioId, espacioId, origenClase = null) {
     if (espacioId) $('#destino').value = espacioId;
     $('#destino').addEventListener('change', () => {
       elegirLugar(destinoActual());
-      mostrarRuta(destinoActual());
+      if (!conBoton) mostrarRuta(destinoActual());
     });
   }
   $('#volver').addEventListener('click', () => {
@@ -185,11 +201,25 @@ function abrirEdificio(edificioId, espacioId, origenClase = null) {
     mapa.limpiarRuta();
     history.replaceState(null, '', location.pathname);
   });
-  // La ruta se muestra en cuanto se abre la ficha y se recalcula al cambiar el origen.
-  $('#origen').addEventListener('change', () => mostrarRuta(destinoActual()));
   elegirLugar(destinoActual());
   mostrarFicha(true);
-  mostrarRuta(destinoActual());
+  if (conBoton) {
+    // Al cambiar el origen se borra la ruta anterior; "Cómo llegar" la dibuja y cierra el menú para ver el mapa.
+    $('#origen').addEventListener('change', () => {
+      mapa.limpiarRuta();
+      $('#indicaciones').textContent = '';
+    });
+    $('#ver-ruta').addEventListener('click', async () => {
+      await mostrarRuta(destinoActual());
+      abrirPanel(false);
+    });
+    return;
+  }
+  // La ruta se muestra en cuanto se abre la ficha y se recalcula al cambiar el origen.
+  $('#origen').addEventListener('change', () => mostrarRuta(destinoActual()));
+  mostrarRuta(destinoActual()).then(() => {
+    if (automatica && esCelular()) abrirPanel(false); // "Mi siguiente clase": directo al mapa
+  });
 }
 
 // ---------- Abrir un lugar desde otra vista (p. ej. "Mi horario") ----------
@@ -199,9 +229,9 @@ function irALugares() {
 }
 
 window.addEventListener('ubicatec:abrir-lugar', async (ev) => {
-  const { espacioId, origenClase } = ev.detail;
+  const { espacioId, origenClase, automatica } = ev.detail;
   irALugares();
-  abrirFicha(espacioId, origenClase);
+  abrirFicha(espacioId, origenClase, automatica);
 });
 
 async function mostrarRuta(id) {
@@ -256,6 +286,8 @@ function conectarEventos() {
   });
   $('#buscar-docente').addEventListener('input', actualizarDocentes);
 
+  $('#btn-menu').addEventListener('click', () => abrirPanel(!$('.panel').classList.contains('abierto')));
+
   $('#filtros').addEventListener('click', (ev) => {
     const boton = ev.target.closest('.filtro');
     if (!boton) return;
@@ -281,6 +313,7 @@ function conectarEventos() {
 
         if (vista === 'docentes') actualizarDocentes();
         if (vista === 'lugares') actualizarLugares();
+        if (esCelular()) abrirPanel(true);
       }
     }),
   );

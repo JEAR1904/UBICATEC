@@ -145,12 +145,22 @@ function mostrarFicha(visible) {
 }
 
 // origenClase: { edificioId, texto } cuando se abre desde el horario y hubo una clase antes.
-function abrirFicha(espacioId, origenClase = null) {
+// masCercana: el origen por defecto es la entrada con la ruta más corta ("Mi siguiente clase").
+function abrirFicha(espacioId, origenClase = null, masCercana = false) {
   const e = [...espaciosPorEdificio.values()].flat().find((x) => x.id === espacioId);
-  if (e) abrirEdificio(e.edificio, e.id, origenClase);
+  if (e) abrirEdificio(e.edificio, e.id, origenClase, masCercana);
 }
 
-function abrirEdificio(edificioId, espacioId, origenClase = null) {
+// Entrada con la ruta a pie más corta hasta el lugar (null si ninguna tiene ruta).
+async function entradaMasCercana(espacioId) {
+  const rutas = await Promise.all(
+    origenes.map((o) => api.ruta(espacioId, o.id).then((r) => ({ id: o.id, metros: r.properties.metros ?? Infinity })).catch(() => null)),
+  );
+  const conRuta = rutas.filter((r) => r && Number.isFinite(r.metros)).sort((a, b) => a.metros - b.metros);
+  return conRuta[0]?.id ?? null;
+}
+
+async function abrirEdificio(edificioId, espacioId, origenClase = null, masCercana = false) {
   const ed = edificiosOrigen.find((x) => x.id === edificioId);
   const lugares = espaciosPorEdificio.get(edificioId) ?? [];
   if (!ed || !lugares.length) return;
@@ -201,6 +211,15 @@ function abrirEdificio(edificioId, espacioId, origenClase = null) {
   $('#origen').addEventListener('change', () => mostrarRuta(destinoActual()));
   elegirLugar(destinoActual());
   mostrarFicha(true);
+  // "Mi siguiente clase": si no viene de otra clase, arranca desde la entrada más cercana (se puede cambiar).
+  if (masCercana && !origenClase) {
+    const cercana = await entradaMasCercana(destinoActual());
+    const opcion = cercana && $(`#origen option[value="${cercana}"]`);
+    if (opcion) {
+      opcion.selected = true;
+      opcion.textContent += ' (la más cercana)';
+    }
+  }
   mostrarRuta(destinoActual());
 }
 
@@ -211,9 +230,9 @@ function irALugares() {
 }
 
 window.addEventListener('ubicatec:abrir-lugar', async (ev) => {
-  const { espacioId, origenClase } = ev.detail;
+  const { espacioId, origenClase, masCercana } = ev.detail;
   irALugares();
-  abrirFicha(espacioId, origenClase);
+  abrirFicha(espacioId, origenClase, masCercana);
 });
 
 async function mostrarRuta(id) {
